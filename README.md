@@ -1,4 +1,4 @@
-# Creative Techno College — Student Portal
+# Creative Techno College — chatbot
 
 A full-stack Flask web portal for **Creative Techno College, Angul** with student login, admin dashboard, results, assignments, notices, and an NLTK-powered JSON keyword chatbot — no LLM or external AI required.
 
