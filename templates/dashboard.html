@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <!-- Welcome -->
+        <div class="portal-welcome">
+            <h2>Welcome, {{ current_user.name }} 👋</h2>
+            <p>{{ current_user.course }} &nbsp;|&nbsp; Semester {{ current_user.semester }} &nbsp;|&nbsp; {{
+                current_user.roll_number }}</p>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="portal-grid">
+            <div class="stat-card blue">
+                <div class="stat-icon">📝</div>
+                <div class="stat-info">
+                    <h3>{{ assignments | length }}</h3>
+                    <p>Pending Assignments</p>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3>{{ results | length }}</h3>
+                    <p>Results Available</p>
+                </div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-icon">📢</div>
+                <div class="stat-info">
+                    <h3>{{ notices | length }}</h3>
+                    <p>Latest Notices</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignments + Notices -->
+        <div class="portal-grid two-col">
+
+            <!-- Pending Assignments -->
+            <div class="portal-card">
+                <div class="card-header">
+                    <h3>📝 Pending Assignments</h3>
+                    <a href="{{ url_for('student.assignments') }}" class="view-all">View All →</a>
+                </div>
+                {% if assignments %}
+                {% for a in assignments %}
+                <div class="list-item">
+                    <div class="item-main">
+                        <strong>{{ a.title }}</strong>
+                        {% if a.subject %}
+                        <span class="badge">{{ a.subject }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="item-meta">
+                        Due: {{ a.due_date.strftime('%d %b %Y, %I:%M %p') }}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="empty-msg">✅ No pending assignments!</p>
+                {% endif %}
+            </div>
+
+            <!-- Latest Notices -->
+            <div class="portal-card">
+                <div class="card-header">
+                    <h3>📢 Latest Notices</h3>
+                    <a href="{{ url_for('student.notices') }}" class="view-all">View All →</a>
+                </div>
+                {% if notices %}
+                {% for n in notices %}
+                <div class="list-item">
+                    <div class="item-main">
+                        <strong>{{ n.title }}</strong>
+                        <span class="badge badge-{{ n.priority }}">{{ n.priority }}</span>
+                    </div>
+                    <div class="item-meta">
+                        {{ n.created_at.strftime('%d %b %Y') }}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="empty-msg">📭 No notices right now.</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- Results Summary -->
+        <div class="portal-card mt">
+            <div class="card-header">
+                <h3>📊 Semester {{ current_user.semester }} Results</h3>
+                <a href="{{ url_for('student.results') }}" class="view-all">View All →</a>
+            </div>
+            {% if results %}
+            <div class="table-wrap">
+                <table class="portal-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>UT1 <small>/20</small></th>
+                            <th>UT2 <small>/20</small></th>
+                            <th>Internal 1 <small>/30</small></th>
+                            <th>Internal 2 <small>/30</small></th>
+                            <th>Total <small>/100</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in results %}
+                        <tr>
+                            <td><strong>{{ r.subject }}</strong></td>
+                            <td>{{ r.ut1 if r.ut1 is not none else '—' }}</td>
+                            <td>{{ r.ut2 if r.ut2 is not none else '—' }}</td>
+                            <td>{{ r.internal1 if r.internal1 is not none else '—' }}</td>
+                            <td>{{ r.internal2 if r.internal2 is not none else '—' }}</td>
+                            <td><strong>{{ r.total if r.total is not none else '—' }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty-msg">No results entered yet for this semester.</p>
+            {% endif %}
+        </div>
+
+        <!-- Chatbot Shortcut -->
+        <div class="chatbot-shortcut">
+            <a href="{{ url_for('home') }}" class="btn-primary">💬 Open Chatbot</a>
+        </div>
+
+    </div>
+</body>
+
+</html>

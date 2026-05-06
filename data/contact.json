@@ -1,0 +1,203 @@
+{
+  "contact_page": {
+    "chairman": {
+      "keywords": [
+        "chairman",
+        "head",
+        "boss",
+        "gyanendra sahu",
+        "founder",
+        "cheirman"
+      ],
+      "name": "Mr. Gyanendra Sahu",
+      "designation": "Chairman",
+      "phone": "+91 7894391500"
+    },
+    "administration_and_finance": {
+      "keywords": [
+        "admin",
+        "office",
+        "clerk",
+        "money",
+        "accounts",
+        "fees",
+        "pay",
+        "scholarship",
+        "finance",
+        "administrasion"
+      ],
+      "general_administration": {
+        "name": "Mr. Manoj Kumar Das",
+        "phones": [
+          "+91 9338233303",
+          "+91 7008574320"
+        ],
+        "email": "dasmanojp@gmail.com"
+      },
+      "scholarship_and_financial_aid": {
+        "keywords": [
+          "scolarship",
+          "stipend",
+          "help",
+          "money back",
+          "financial aid"
+        ],
+        "name": "Mr. Subhrajyoti Behera",
+        "phone": "+91 9861071840",
+        "email": "subhyrajoticafpl@gmail.com"
+      },
+      "fees_and_payments": {
+        "keywords": [
+          "fess",
+          "payment",
+          "counter",
+          "challan",
+          "online pay"
+        ],
+        "name": "Mr. Abhisek Satpathy",
+        "phone": "+91 8260077588",
+        "email": "abhisheksatpathy020@gmail.com"
+      },
+      "admissions": {
+        "keywords": [
+          "admisun",
+          "new entry",
+          "seat",
+          "form",
+          "front office"
+        ],
+        "office": "Front Office",
+        "phones": [
+          "+91 9778427170",
+          "+91 9668284222",
+          "+91 9668332555"
+        ]
+      }
+    },
+    "hostel_and_transport": {
+      "keywords": [
+        "hosel",
+        "hostal",
+        "room",
+        "stay",
+        "bus",
+        "transport",
+        "van",
+        "pickup",
+        "transpurt"
+      ],
+      "transport_services": {
+        "keywords": [
+          "driver",
+          "bus route",
+          "travel"
+        ],
+        "contacts": [
+          {
+            "name": "Mr. Satya S. S. Dehury",
+            "phone": "+91 9439137384"
+          },
+          {
+            "name": "Mr. Sarat C. Sahu",
+            "phone": "+91 9853167581"
+          }
+        ]
+      },
+      "hostel_boys": {
+        "keywords": [
+          "boys stay",
+          "mens hostel",
+          "warden"
+        ],
+        "contacts": [
+          {
+            "name": "Mr. Satya S. S. Dehury",
+            "phone": "+91 9439137384"
+          },
+          {
+            "name": "Mr. Raghunath Behera",
+            "phone": "+91 8984949923"
+          }
+        ]
+      },
+      "hostel_girls": {
+        "keywords": [
+          "girls stay",
+          "ladies hostel",
+          "womens hostel",
+          "warden"
+        ],
+        "contacts": [
+          {
+            "name": "Ms. Arghyarupa Behera",
+            "phone": "+91 9827465376"
+          }
+        ]
+      }
+    },
+    "training_and_career_development": {
+      "keywords": [
+        "placement",
+        "job",
+        "career",
+        "training",
+        "interview",
+        "alumni",
+        "old students",
+        "plaisment"
+      ],
+      "training_and_placement": {
+        "keywords": [
+          "job cell",
+          "placement officer",
+          "tpo"
+        ],
+        "contacts": [
+          {
+            "name": "Mr. Bhabani S. Sahoo",
+            "phone": "+91 9668844571"
+          },
+          {
+            "name": "Mr. Subhrajyoti Behera",
+            "phone": "+91 9861071840"
+          }
+        ]
+      },
+      "alumni": {
+        "keywords": [
+          "passed out",
+          "graduate",
+          "former student",
+          "alumni association"
+        ],
+        "name": "Mr. Krishnasis Mishra",
+        "phone": "+91 8249090003"
+      }
+    },
+    "academic_and_student_support": {
+      "keywords": [
+        "study",
+        "marksheet",
+        "certificate",
+        "health",
+        "wellness",
+        "menter"
+      ],
+      "academic_support": {
+        "name": "Mr. Bhabani Sankar Sahoo",
+        "phone": "+91 9668844571"
+      },
+      "examination_and_certificates": {
+        "keywords": [
+          "exem",
+          "mark list",
+          "results",
+          "degree",
+          "provisional"
+        ],
+        "name": "Mr. Krishnasis Mishra",
+        "phone": "+91 8249090003"
+      }
+    }
+  }
+}

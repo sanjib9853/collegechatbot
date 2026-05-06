@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <!-- Welcome -->
+        <div class="portal-welcome">
+            <h2>🛠️ Admin Dashboard</h2>
+            <p>Logged in as <strong>{{ current_user.name }}</strong> &nbsp;|&nbsp; {{ current_user.email }}</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <!-- Stat Cards -->
+        <div class="portal-grid">
+            <div class="stat-card blue">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <h3>{{ stats.students }}</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon">📝</div>
+                <div class="stat-info">
+                    <h3>{{ stats.assignments }}</h3>
+                    <p>Assignments</p>
+                </div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-icon">📢</div>
+                <div class="stat-info">
+                    <h3>{{ stats.notices }}</h3>
+                    <p>Notices</p>
+                </div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3>{{ stats.results }}</h3>
+                    <p>Result Entries</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="portal-card mt">
+            <div class="card-header">
+                <h3>⚡ Quick Actions</h3>
+            </div>
+            <div class="quick-actions-admin">
+                <a href="{{ url_for('admin.results') }}" class="btn-primary">📊 Enter Results</a>
+                <a href="{{ url_for('admin.assignments') }}" class="btn-primary">📝 Post Assignment</a>
+                <a href="{{ url_for('admin.notices') }}" class="btn-primary">📢 Post Notice</a>
+                <a href="{{ url_for('admin.students') }}" class="btn-secondary">👥 View Students</a>
+            </div>
+        </div>
+
+        <!-- Recent Notices + Assignments -->
+        <div class="portal-grid two-col">
+
+            <!-- Recent Notices -->
+            <div class="portal-card mt">
+                <div class="card-header">
+                    <h3>📢 Recent Notices</h3>
+                    <a href="{{ url_for('admin.notices') }}" class="view-all">Manage →</a>
+                </div>
+                {% if recent_notices %}
+                {% for n in recent_notices %}
+                <div class="list-item">
+                    <div class="item-main">
+                        <strong>{{ n.title }}</strong>
+                        <span class="badge badge-{{ n.priority }}">{{ n.priority }}</span>
+                        <span class="badge">{{ n.target }}</span>
+                    </div>
+                    <div class="item-meta">
+                        {{ n.created_at.strftime('%d %b %Y') }}
+                        {% if not n.is_active %}
+                        &nbsp;<span class="badge badge-urgent">Expired</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="empty-msg">No notices posted yet.</p>
+                {% endif %}
+            </div>
+
+            <!-- Recent Assignments -->
+            <div class="portal-card mt">
+                <div class="card-header">
+                    <h3>📝 Recent Assignments</h3>
+                    <a href="{{ url_for('admin.assignments') }}" class="view-all">Manage →</a>
+                </div>
+                {% if recent_assignments %}
+                {% for a in recent_assignments %}
+                <div class="list-item">
+                    <div class="item-main">
+                        <strong>{{ a.title }}</strong>
+                        <span class="badge">{{ a.course }}</span>
+                        {% if a.semester %}
+                        <span class="badge">Sem {{ a.semester }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="item-meta">
+                        Due: {{ a.due_date.strftime('%d %b %Y') }}
+                        {% if a.is_overdue %}
+                        &nbsp;<span class="badge badge-urgent">Closed</span>
+                        {% else %}
+                        &nbsp;<span class="badge badge-normal">Active</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="empty-msg">No assignments posted yet.</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+</body>
+
+</html>

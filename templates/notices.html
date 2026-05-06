@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <div class="portal-welcome">
+            <h2>📢 Notices & Announcements</h2>
+            <p>Showing notices for {{ current_user.course }} and all students</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        {% if notices %}
+        {% for n in notices %}
+        <div class="notice-card priority-{{ n.priority }}">
+
+            <div class="notice-header">
+                <div class="notice-title-row">
+                    <h3>{{ n.title }}</h3>
+                    <div class="notice-badges">
+                        <span class="badge badge-{{ n.priority }}">{{ n.priority | upper }}</span>
+                        <span class="badge">{{ n.target }}</span>
+                    </div>
+                </div>
+                <div class="notice-meta">
+                    📅 Posted on {{ n.created_at.strftime('%d %B %Y at %I:%M %p') }}
+                    {% if n.expires_at %}
+                    &nbsp;|&nbsp; ⏳ Expires: {{ n.expires_at.strftime('%d %b %Y') }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="notice-body">
+                {{ n.body }}
+            </div>
+
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <div class="portal-card mt">
+            <p class="empty-msg">📭 No notices at the moment. Check back later.</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <style>
+        .notice-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            border-left: 5px solid var(--border);
+        }
+
+        .notice-card.priority-urgent {
+            border-left-color: var(--danger);
+            background: #fff8f8;
+        }
+
+        .notice-card.priority-normal {
+            border-left-color: var(--success);
+        }
+
+        .notice-card.priority-info {
+            border-left-color: var(--info);
+        }
+
+        .notice-header {
+            margin-bottom: 12px;
+        }
+
+        .notice-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .notice-title-row h3 {
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .notice-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .notice-meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .notice-body {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text);
+            white-space: pre-wrap;
+        }
+
+        /* Dark mode intentionally disabled — portal always uses light theme */
+    </style>
+
+</body>
+
+</html>

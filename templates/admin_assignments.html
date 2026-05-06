@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Assignments — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <div class="portal-welcome">
+            <h2>📝 Manage Assignments</h2>
+            <p>Post assignments with a required file attachment for students to download</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <!-- Post Assignment Form -->
+        <div class="portal-form">
+            <h3>➕ Post New Assignment</h3>
+
+            <form method="POST" action="{{ url_for('admin.assignments') }}" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="title">Assignment Title *</label>
+                    <input type="text" id="title" name="title" placeholder="e.g. Unit 2 — Data Structures Assignment"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description / Instructions *</label>
+                    <textarea id="description" name="description" rows="3"
+                        placeholder="Brief description about the assignment..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="course">Target Course *</label>
+                        <select id="course" name="course" required>
+                            <option value="">-- Select Course --</option>
+                            {% for c in courses %}
+                            <option value="{{ c }}">
+                                {% if c == 'ALL' %}🌐 All Courses{% else %}{{ c }}{% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="semester">Target Semester *</label>
+                        <select id="semester" name="semester" required>
+                            <option value="">-- Select Semester --</option>
+                            {% for s in range(1, 9) %}
+                            <option value="{{ s }}">Semester {{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subject">Subject <small>(optional)</small></label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g. Data Structures">
+                    </div>
+                    <div class="form-group">
+                        <label for="due_date">Due Date &amp; Time *</label>
+                        <input type="datetime-local" id="due_date" name="due_date" required>
+                    </div>
+                </div>
+
+                <!-- File Upload — REQUIRED -->
+                <div class="form-group">
+                    <label for="assignment_file">
+                        📎 Assignment File <span class="required-tag">* Required</span>
+                    </label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="assignment_file" name="assignment_file" class="file-input" required
+                            onchange="showFileName(this)">
+                        <label for="assignment_file" class="file-upload-label" id="fileLabel">
+                            <span class="file-upload-icon">📁</span>
+                            <span id="fileNameDisplay">Click to choose a file — PDF, Word, Image, any format</span>
+                        </label>
+                    </div>
+                    <small class="file-hint">
+                        ✅ Any file type accepted &nbsp;|&nbsp; Max size: 50 MB
+                    </small>
+                </div>
+
+                <button type="submit" class="btn-primary mt-btn">📤 Post Assignment</button>
+
+            </form>
+        </div>
+
+        <!-- All Assignments Table -->
+        <div class="portal-card">
+            <div class="card-header">
+                <h3>📋 All Assignments</h3>
+                <span class="view-all">{{ assignments | length }} total</span>
+            </div>
+
+            {% if assignments %}
+            <div class="table-wrap">
+                <table class="portal-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Course</th>
+                            <th>Sem</th>
+                            <th>Subject</th>
+                            <th>Due Date</th>
+                            <th>📎 File</th>
+                            <th>Status</th>
+                            <th>Submissions</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in assignments %}
+                        <tr>
+                            <td>
+                                <strong>{{ a.title }}</strong>
+                                <div class="desc-preview">
+                                    {{ a.description[:60] }}{% if a.description|length > 60 %}...{% endif %}
+                                </div>
+                            </td>
+                            <td><span class="badge">{{ a.course }}</span></td>
+                            <td>{% if a.semester %}Sem {{ a.semester }}{% else %}—{% endif %}</td>
+                            <td>{{ a.subject or '—' }}</td>
+                            <td>
+                                {{ a.due_date.strftime('%d %b %Y') }}<br>
+                                <small>{{ a.due_date.strftime('%I:%M %p') }}</small>
+                            </td>
+                            <td>
+                                {% if a.has_file %}
+                                <a href="{{ url_for('admin.download_file', filename=a.file_path) }}" class="file-badge"
+                                    title="Download: {{ a.file_name }}">
+                                    📎 {{ a.file_name[:22] }}{% if a.file_name|length > 22 %}...{% endif %}
+                                </a>
+                                {% else %}
+                                <span class="no-file-badge">⚠️ No file</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if a.due_date < now %} <span class="badge badge-urgent">⛔ Closed</span>
+                                    {% else %}
+                                    <span class="badge badge-normal">✅ Active</span>
+                                    {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge badge-info">
+                                    {{ a.submissions | length }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="POST" action="{{ url_for('admin.delete_assignment', aid=a.id) }}"
+                                    onsubmit="return confirm('Delete this assignment and its file?')">
+                                    <button type="submit" class="btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty-msg">No assignments posted yet. Use the form above to post one.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <script>
+        function showFileName(input) {
+            const display = document.getElementById('fileNameDisplay');
+            const label = document.getElementById('fileLabel');
+
+            if (input.files && input.files[0]) {
+                const name = input.files[0].name;
+                const size = (input.files[0].size / 1024 / 1024).toFixed(2);
+                display.textContent = `✅ ${name}  (${size} MB)`;
+                display.style.color = '#2e7d32';
+                label.style.borderColor = '#4caf50';
+                label.style.background = '#f5fff7';
+            } else {
+                display.textContent = 'Click to choose a file — PDF, Word, Image, any format';
+                display.style.color = '';
+                label.style.borderColor = '';
+                label.style.background = '';
+            }
+        }
+    </script>
+
+    <style>
+        .mt-btn {
+            margin-top: 16px;
+        }
+
+        /* Required tag */
+        .required-tag {
+            background: #ffebee;
+            color: var(--danger);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* File Upload */
+        .file-upload-wrapper {
+            position: relative;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            background: #fafafa;
+            transition: border-color 0.2s, background 0.2s;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--primary);
+            background: #f0f4ff;
+            color: var(--primary);
+        }
+
+        .file-upload-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .file-hint {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* File badge in table */
+        .file-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e3f2fd;
+            color: #1565c0;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+            word-break: break-all;
+        }
+
+        .file-badge:hover {
+            background: #1565c0;
+            color: white;
+            text-decoration: none;
+        }
+
+        .no-file-badge {
+            font-size: 0.78rem;
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .desc-preview {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .file-upload-label {
+                background: #12151f;
+                border-color: #2e3347;
+            }
+
+            .file-upload-label:hover {
+                background: #1a2040;
+            }
+
+            .file-badge {
+                background: #1a3a4a;
+                color: #4fc3f7;
+            }
+
+            .file-badge:hover {
+                background: #4fc3f7;
+                color: #0f1e2a;
+            }
+        }
+    </style>
+
+</body>
+
+</html>

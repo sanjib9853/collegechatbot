@@ -1,0 +1,221 @@
+{
+  "admission_faq": [
+    {
+      "question": "When does the admission process start?",
+      "keywords": [
+        "admission start",
+        "admission begin",
+        "admission open",
+        "admission date",
+        "when admission",
+        "admission schedule",
+        "admission time",
+        "when apply",
+        "admission process start",
+        "apply when",
+        "joining date",
+        "admission session"
+      ],
+      "answer": "The admission process begins as per the schedule announced on the official college website.",
+      "links": {
+        "Admission Page": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Admission/admission.html"
+      }
+    },
+    {
+      "question": "How can I apply for admission?",
+      "keywords": [
+        "apply",
+        "admission",
+        "how apply",
+        "how to apply",
+        "apply online",
+        "admission process",
+        "how do i admission",
+        "how do i apply",
+        "how admision",
+        "apply for admission",
+        "how to get admission",
+        "admission form",
+        "online apply",
+        "registration",
+        "enroll",
+        "how to enroll",
+        "how to register",
+        "get admission"
+      ],
+      "answer": "Students can apply online through the official admission portal of the college. You can also contact the college during working hours for assistance.",
+      "links": {
+        "Apply Online": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Admission/admission.html"
+      }
+    },
+    {
+      "question": "What are the eligibility criteria?",
+      "keywords": [
+        "eligibility",
+        "eligible",
+        "criteria",
+        "qualification",
+        "requirement",
+        "who can apply",
+        "minimum marks",
+        "percentage required",
+        "12th pass",
+        "plus two",
+        "+2",
+        "10+2",
+        "pass out",
+        "eligible for admission",
+        "admission eligibility",
+        "who is eligible"
+      ],
+      "answer": "Applicants must have passed +2. Eligibility criteria may vary depending on the course selected."
+    },
+    {
+      "question": "What documents are required for admission?",
+      "keywords": [
+        "document",
+        "documents required",
+        "certificate",
+        "marksheet",
+        "required document",
+        "what to bring",
+        "papers needed",
+        "admission document",
+        "documents needed",
+        "which certificate",
+        "aadhaar",
+        "migration",
+        "clc",
+        "leaving certificate",
+        "what documents",
+        "documents for admission",
+        "required papers"
+      ],
+      "answer": "Students must submit the following documents: 10th certificate, +2 mark sheet and certificate, College Leaving Certificate (CLC), migration certificate, Aadhaar card, and passport-size photographs."
+    },
+    {
+      "question": "Is there an entrance examination?",
+      "keywords": [
+        "entrance",
+        "entrance exam",
+        "entrance test",
+        "examination",
+        "exam required",
+        "any exam",
+        "test",
+        "entrance examination",
+        "written test",
+        "no entrance",
+        "is there exam",
+        "admission exam",
+        "merit based"
+      ],
+      "answer": "No, there is no entrance examination for admission."
+    },
+    {
+      "question": "What is the fee structure?",
+      "keywords": [
+        "fee",
+        "fees",
+        "fee structure",
+        "cost",
+        "tuition fee",
+        "how much fee",
+        "fee details",
+        "annual fee",
+        "semester fee",
+        "course fee",
+        "how much",
+        "fee amount",
+        "college fees",
+        "how much is the fee",
+        "payment"
+      ],
+      "answer": "Course-wise fee details are available offline at the college admission office."
+    },
+    {
+      "question": "Are scholarships available?",
+      "keywords": [
+        "scholarship",
+        "scholarships",
+        "financial aid",
+        "stipend",
+        "fee waiver",
+        "free education",
+        "merit scholarship",
+        "government scholarship",
+        "is scholarship available",
+        "any scholarship",
+        "scholarship available",
+        "scolarship",
+        "scholarsip",
+        "bursary",
+        "financial help"
+      ],
+      "answer": "Yes, government and institutional scholarships are available for eligible students."
+    },
+    {
+      "question": "Is hostel facility available?",
+      "keywords": [
+        "hostel",
+        "hostel facility",
+        "accommodation",
+        "staying",
+        "room",
+        "boys hostel",
+        "girls hostel",
+        "is hostel available",
+        "any hostel",
+        "hostel available",
+        "place to stay",
+        "stay in college",
+        "boarding",
+        "hosel",
+        "hostal",
+        "residence"
+      ],
+      "answer": "Yes, hostel facilities are available for both boys and girls. Boys hostel is located in Angul city near the college. Girls hostel is at Baluakata campus near the college. Contact boys hostel: Mr. Satya S. S. Dehury +91 9439137384. Contact girls hostel: Ms. Arghyarupa Behera +91 9827465376"
+    },
+    {
+      "question": "How can I check my admission status?",
+      "keywords": [
+        "admission status",
+        "check admission",
+        "status check",
+        "application status",
+        "did i get admission",
+        "confirmation",
+        "admission confirm",
+        "is admission confirmed",
+        "how to check status",
+        "admission result",
+        "selected or not",
+        "admission call"
+      ],
+      "answer": "Students will receive a confirmation call a few days after completing online registration."
+    },
+    {
+      "question": "Whom should I contact for admission queries?",
+      "keywords": [
+        "contact admission",
+        "admission office",
+        "admission query",
+        "admission help",
+        "whom to contact",
+        "admission contact",
+        "front office",
+        "admission number",
+        "contact for admission",
+        "admission inquiry",
+        "inquire about admission",
+        "admission helpline",
+        "admission support"
+      ],
+      "answer": "You can contact the admission office during working hours for any admission-related queries.",
+      "links": {
+        "Contact Admission Office": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Contacts%20Page/contact.html",
+        "Call Support": "tel:+919778427170"
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Results — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <div class="portal-welcome">
+            <h2>📊 Manage Results</h2>
+            <p>Enter or update UT1, UT2, Internal 1 & Internal 2 marks for students</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <!-- Entry Form -->
+        <div class="portal-form">
+            <h3>➕ Enter / Update Result</h3>
+            <form method="POST" action="{{ url_for('admin.results') }}">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="course_sel">Course</label>
+                        <select id="course_sel" onchange="loadStudents()">
+                            <option value="">-- Select Course --</option>
+                            {% for c in courses %}
+                            <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sem_sel">Semester</label>
+                        <select id="sem_sel" onchange="loadStudents()">
+                            <option value="">-- Select Semester --</option>
+                            {% for s in range(1, 9) %}
+                            <option value="{{ s }}">Semester {{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student_id">Student</label>
+                        <select id="student_id" name="student_id" required>
+                            <option value="">-- Select Course & Semester first --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject Name</label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g. Data Structures" required>
+                    </div>
+                </div>
+
+                <!-- Hidden fields passed to backend -->
+                <input type="hidden" id="course_hidden" name="course">
+                <input type="hidden" id="semester_hidden" name="semester">
+
+                <div class="marks-grid">
+                    <div class="form-group">
+                        <label for="ut1">Unit Test 1 <small>(max 20)</small></label>
+                        <input type="number" id="ut1" name="ut1" min="0" max="20" step="0.5" placeholder="0 – 20">
+                    </div>
+                    <div class="form-group">
+                        <label for="internal1">Internal 1 <small>(max 40)</small></label>
+                        <input type="number" id="internal1" name="internal1" min="0" max="40" step="0.5"
+                            placeholder="0 – 40">
+                    </div>
+                    <div class="form-group">
+                        <label for="ut2">Unit Test 2 <small>(max 20)</small></label>
+                        <input type="number" id="ut2" name="ut2" min="0" max="20" step="0.5" placeholder="0 – 20">
+                    </div>
+                    <div class="form-group">
+                        <label for="internal2">Internal 2 <small>(max 40)</small></label>
+                        <input type="number" id="internal2" name="internal2" min="0" max="40" step="0.5"
+                            placeholder="0 – 40">
+                    </div>
+                </div>
+
+                <p class="form-hint">
+                    💡 Leave a field blank to keep it as "not yet entered".
+                    Total = UT1 (max 20) + Internal 1 (max 40) + UT2 (max 20) + Internal 2 (max 40) = max 120.
+                    If the record already exists it will be updated.
+                </p>
+
+                <button type="submit" class="btn-primary mt-btn">💾 Save Result</button>
+            </form>
+        </div>
+
+        <!-- All Results Table -->
+        <div class="portal-card">
+            <div class="card-header">
+                <h3>📋 All Result Entries</h3>
+                <span class="view-all">{{ results | length }} entries</span>
+            </div>
+
+            {% if results %}
+            <div class="table-wrap">
+                <table class="portal-table">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Sem</th>
+                            <th>Subject</th>
+                            <th>UT1 /20</th>
+                            <th>Int1 /40</th>
+                            <th>UT2 /20</th>
+                            <th>Int2 /40</th>
+                            <th>Total /120</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in results %}
+                        <tr>
+                            <td>{{ r.student.roll_number }}</td>
+                            <td>{{ r.student.name }}</td>
+                            <td><span class="badge">{{ r.course }}</span></td>
+                            <td>{{ r.semester }}</td>
+                            <td>{{ r.subject }}</td>
+                            <td>{{ r.ut1 if r.ut1 is not none else '—' }}</td>
+                            <td>{{ r.internal1 if r.internal1 is not none else '—' }}</td>
+                            <td>{{ r.ut2 if r.ut2 is not none else '—' }}</td>
+                            <td>{{ r.internal2 if r.internal2 is not none else '—' }}</td>
+                            <td><strong>{{ r.total if r.total is not none else '—' }}</strong></td>
+                            <td>
+                                <form method="POST" action="{{ url_for('admin.delete_result', rid=r.id) }}"
+                                    onsubmit="return confirm('Delete this result entry?')">
+                                    <button type="submit" class="btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty-msg">No results entered yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <script>
+        async function loadStudents() {
+            const course = document.getElementById('course_sel').value;
+            const sem = document.getElementById('sem_sel').value;
+
+            document.getElementById('course_hidden').value = course;
+            document.getElementById('semester_hidden').value = sem;
+
+            const sel = document.getElementById('student_id');
+            sel.innerHTML = '<option value="">Loading...</option>';
+
+            if (!course || !sem) {
+                sel.innerHTML = '<option value="">-- Select Course & Semester first --</option>';
+                return;
+            }
+
+            try {
+                const res = await fetch(`/admin/api/students?course=${course}&semester=${sem}`);
+                const data = await res.json();
+
+                if (data.length === 0) {
+                    sel.innerHTML = '<option value="">No students found</option>';
+                } else {
+                    sel.innerHTML =
+                        '<option value="">-- Select Student --</option>' +
+                        data.map(s => `<option value="${s.id}">${s.roll} — ${s.name}</option>`).join('');
+                }
+            } catch {
+                sel.innerHTML = '<option value="">Error loading students</option>';
+            }
+        }
+    </script>
+
+    <style>
+        .marks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 680px) {
+            .marks-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .marks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-hint {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .mt-btn {
+            margin-top: 16px;
+        }
+    </style>
+
+</body>
+
+</html>

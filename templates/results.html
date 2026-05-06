@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <div class="portal-welcome">
+            <h2>📊 My Results</h2>
+            <p>{{ current_user.name }} &nbsp;|&nbsp; {{ current_user.course }} &nbsp;|&nbsp; Roll: {{
+                current_user.roll_number }}</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        {% if by_sem %}
+        {% for sem, results in by_sem.items() | sort %}
+
+        {# ── Compute exam-wise totals ── #}
+        {% set ut1_total = namespace(val=0, count=0) %}
+        {% set int1_total = namespace(val=0, count=0) %}
+        {% set ut2_total = namespace(val=0, count=0) %}
+        {% set int2_total = namespace(val=0, count=0) %}
+        {% set grand_total = namespace(val=0, count=0) %}
+
+        {% for r in results %}
+        {% if r.ut1 is not none %}{% set ut1_total.val = ut1_total.val + r.ut1 %}{% set ut1_total.count =
+        ut1_total.count + 1 %}{% endif %}
+        {% if r.internal1 is not none %}{% set int1_total.val = int1_total.val + r.internal1 %}{% set int1_total.count =
+        int1_total.count + 1 %}{% endif %}
+        {% if r.ut2 is not none %}{% set ut2_total.val = ut2_total.val + r.ut2 %}{% set ut2_total.count =
+        ut2_total.count + 1 %}{% endif %}
+        {% if r.internal2 is not none %}{% set int2_total.val = int2_total.val + r.internal2 %}{% set int2_total.count =
+        int2_total.count + 1 %}{% endif %}
+        {% if r.total is not none %}{% set grand_total.val = grand_total.val + r.total %}{% set grand_total.count =
+        grand_total.count + 1 %}{% endif %}
+        {% endfor %}
+
+        <div class="portal-card mt">
+            <div class="card-header">
+                <h3>📚 Semester {{ sem }}</h3>
+            </div>
+            <div class="table-wrap">
+                <table class="portal-table result-sheet">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="subject-col">Subject</th>
+                            <th class="group-head ut-head">Unit Test 1 <small class="max-label">(per paper /20)</small>
+                            </th>
+                            <th class="group-head int-head">Internal 1 <small class="max-label">(per paper /40)</small>
+                            </th>
+                            <th class="group-head ut-head">Unit Test 2 <small class="max-label">(per paper /20)</small>
+                            </th>
+                            <th class="group-head int-head">Internal 2 <small class="max-label">(per paper /40)</small>
+                            </th>
+                            <th class="group-head total-head">Total <small class="max-label">(per paper /120)</small>
+                            </th>
+                            <th rowspan="2" class="status-col">Status</th>
+                        </tr>
+                        <tr>
+                            <th class="sub-col ut-head">Marks</th>
+                            <th class="sub-col int-head">Marks</th>
+                            <th class="sub-col ut-head">Marks</th>
+                            <th class="sub-col int-head">Marks</th>
+                            <th class="sub-col total-head">Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in results %}
+                        <tr>
+                            <td class="subject-name"><strong>{{ r.subject }}</strong></td>
+                            <td class="mark-cell ut-cell">
+                                {{ r.ut1 if r.ut1 is not none else '—' }}
+                                <span class="paper-denom">/ 20</span>
+                            </td>
+                            <td class="mark-cell int-cell">
+                                {{ r.internal1 if r.internal1 is not none else '—' }}
+                                <span class="paper-denom">/ 40</span>
+                            </td>
+                            <td class="mark-cell ut-cell">
+                                {{ r.ut2 if r.ut2 is not none else '—' }}
+                                <span class="paper-denom">/ 20</span>
+                            </td>
+                            <td class="mark-cell int-cell">
+                                {{ r.internal2 if r.internal2 is not none else '—' }}
+                                <span class="paper-denom">/ 40</span>
+                            </td>
+                            <td class="mark-cell total-cell">
+                                <strong>{{ r.total if r.total is not none else '—' }}</strong>
+                                <span class="paper-denom">/ 120</span>
+                            </td>
+                            <td>
+                                {% if r.total is not none %}
+                                {% if r.total >= 40 %}
+                                <span class="badge badge-normal">✅ Pass</span>
+                                {% else %}
+                                <span class="badge badge-urgent">❌ Fail</span>
+                                {% endif %}
+                                {% else %}
+                                <span class="badge">⏳ Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                    {# ── Exam-wise Total Row ── #}
+                    <tfoot>
+                        <tr class="exam-total-row">
+                            <td class="total-label">📊 Exam Total</td>
+
+                            <td class="mark-cell ut-cell exam-sum">
+                                {% if ut1_total.count > 0 %}
+                                <span class="sum-val">{{ ut1_total.val | round(1) }}</span>
+                                <span class="paper-denom">/ {{ ut1_total.count * 20 }}</span>
+                                {% else %}—{% endif %}
+                            </td>
+
+                            <td class="mark-cell int-cell exam-sum">
+                                {% if int1_total.count > 0 %}
+                                <span class="sum-val">{{ int1_total.val | round(1) }}</span>
+                                <span class="paper-denom">/ {{ int1_total.count * 40 }}</span>
+                                {% else %}—{% endif %}
+                            </td>
+
+                            <td class="mark-cell ut-cell exam-sum">
+                                {% if ut2_total.count > 0 %}
+                                <span class="sum-val">{{ ut2_total.val | round(1) }}</span>
+                                <span class="paper-denom">/ {{ ut2_total.count * 20 }}</span>
+                                {% else %}—{% endif %}
+                            </td>
+
+                            <td class="mark-cell int-cell exam-sum">
+                                {% if int2_total.count > 0 %}
+                                <span class="sum-val">{{ int2_total.val | round(1) }}</span>
+                                <span class="paper-denom">/ {{ int2_total.count * 40 }}</span>
+                                {% else %}—{% endif %}
+                            </td>
+
+                            <td class="mark-cell total-cell exam-sum grand-sum">
+                                {% if grand_total.count > 0 %}
+                                <strong>{{ grand_total.val | round(1) }}</strong>
+                                <span class="paper-denom">/ {{ grand_total.count * 120 }}</span>
+                                {% else %}—{% endif %}
+                            </td>
+
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <div class="portal-card mt">
+            <p class="empty-msg">📭 No results have been entered yet. Please check back later.</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <style>
+        /* ── Result Sheet ── */
+        .result-sheet th,
+        .result-sheet td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .result-sheet .subject-col,
+        .result-sheet td.subject-name,
+        .result-sheet td:first-child {
+            text-align: left;
+            min-width: 150px;
+        }
+
+        .group-head {
+            font-size: 0.8rem;
+            padding-bottom: 4px;
+        }
+
+        .sub-col {
+            font-size: 0.72rem;
+            font-weight: 500;
+            opacity: 0.85;
+        }
+
+        /* Color bands */
+        .ut-head {
+            background: rgba(99, 179, 237, 0.18);
+        }
+
+        .int-head {
+            background: rgba(154, 117, 243, 0.18);
+        }
+
+        .total-head {
+            background: rgba(72, 199, 142, 0.18);
+        }
+
+        .ut-cell {
+            background: rgba(99, 179, 237, 0.07);
+        }
+
+        .int-cell {
+            background: rgba(154, 117, 243, 0.07);
+        }
+
+        .total-cell {
+            background: rgba(72, 199, 142, 0.10);
+        }
+
+        .mark-cell {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .paper-denom {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 400;
+            opacity: 0.55;
+            margin-left: 2px;
+        }
+
+        .max-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .status-col {
+            min-width: 80px;
+        }
+
+        /* ── Exam Total Row ── */
+        .exam-total-row {
+            border-top: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .exam-total-row td {
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .total-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: left !important;
+            white-space: nowrap;
+        }
+
+        .exam-sum {
+            font-size: 1rem;
+        }
+
+        .sum-val {
+            font-weight: 700;
+        }
+
+        .grand-sum strong {
+            font-size: 1.05rem;
+        }
+    </style>
+</body>
+
+</html>

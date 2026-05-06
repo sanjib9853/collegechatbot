@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Techno College, Angul — Official Notice Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+    <link rel="icon" type="image/png" href="/static/clgimg.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0d2147;
+            --navy-d: #091830;
+            --navy-l: #1a3560;
+            --gold: #c9a84c;
+            --gold-l: #e8c96d;
+            --gold-d: #a8873a;
+            --cream: #fdf8f0;
+            --white: #ffffff;
+            --text: #1a1a2e;
+            --muted: #4b5563;
+            --border: #d6cdb8;
+            --font-head: 'Playfair Display', Georgia, serif;
+            --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+            --shadow-sm: 0 2px 8px rgba(13, 33, 71, .07);
+            --shadow-md: 0 4px 20px rgba(13, 33, 71, .12);
+            --shadow-lg: 0 8px 40px rgba(13, 33, 71, .18);
+            --radius: 10px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--cream);
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ── UTILITY BAR ──────────────────────────────────────────── */
+        .util-bar {
+            background: var(--navy-d);
+            border-bottom: 1px solid rgba(201, 168, 76, .22);
+            padding: 7px 0;
+        }
+
+        .util-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .util-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, .68);
+        }
+
+        .util-left span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .util-right {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .util-right a {
+            color: rgba(255, 255, 255, .68);
+            font-size: 0.75rem;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .util-right a:hover {
+            color: var(--gold-l);
+        }
+
+        /* ── MAIN HEADER ──────────────────────────────────────────── */
+        .main-header {
+            background: var(--navy);
+            background-image: linear-gradient(135deg, var(--navy-d) 0%, var(--navy) 55%, var(--navy-l) 100%);
+            border-bottom: 4px solid var(--gold);
+            padding: 22px 0;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .3);
+        }
+
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-logo {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            font-family: var(--font-head);
+            color: var(--gold-l);
+            font-size: 1.55rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .header-text p {
+            color: rgba(255, 255, 255, .72);
+            font-size: 0.82rem;
+            margin-top: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-outline-gold {
+            padding: 9px 20px;
+            border: 2px solid var(--gold);
+            color: var(--gold-l);
+            border-radius: 5px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .btn-fill-gold {
+            padding: 9px 20px;
+            border: 2px solid var(--gold);
+            color: var(--navy);
+            border-radius: 5px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            background: var(--gold);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .btn-fill-gold:hover {
+            background: var(--gold-d);
+            border-color: var(--gold-d);
+        }
+
+        /* ── NAV BAR ──────────────────────────────────────────────── */
+        .main-nav {
+            background: #ffffff;
+            border-bottom: 2px solid var(--border);
+            box-shadow: 0 2px 8px rgba(13, 33, 71, .06);
+            overflow-x: auto;
+        }
+
+        .nav-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            padding: 14px 18px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .nav-item:hover {
+            color: var(--gold-d);
+            border-bottom-color: var(--gold);
+        }
+
+        .nav-item.active {
+            border-bottom-color: var(--navy);
+        }
+
+        /* ── HERO ─────────────────────────────────────────────────── */
+        .hero {
+            background: var(--navy);
+            background-image:
+                linear-gradient(135deg, rgba(9, 24, 48, .97) 0%, rgba(26, 53, 96, .93) 100%),
+                repeating-linear-gradient(45deg, transparent, transparent 40px,
+                    rgba(201, 168, 76, .03) 40px, rgba(201, 168, 76, .03) 80px);
+            padding: 72px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            left: -80px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 168, 76, .1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            right: -60px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 168, 76, .07), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(201, 168, 76, .12);
+            border: 1px solid rgba(201, 168, 76, .38);
+            color: var(--gold-l);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 18px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-family: var(--font-head);
+            font-size: 2.7rem;
+            color: #ffffff;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero h2 span {
+            color: var(--gold-l);
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, .72);
+            font-size: 1rem;
+            max-width: 520px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn-primary {
+            padding: 13px 30px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            border: 2px solid var(--gold);
+            display: inline-block;
+        }
+
+        .hero-btn-primary:hover {
+            background: var(--gold-d);
+            border-color: var(--gold-d);
+        }
+
+        .hero-btn-outline {
+            padding: 13px 30px;
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, .38);
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .hero-btn-outline:hover {
+            border-color: var(--gold-l);
+            color: var(--gold-l);
+        }
+
+        /* ── STATS STRIP ──────────────────────────────────────────── */
+        .stats-strip {
+            background: var(--gold);
+            padding: 18px 24px;
+        }
+
+        .stats-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 52px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-head);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 0.7rem;
+            color: rgba(13, 33, 71, .68);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── ACCESS CARDS ─────────────────────────────────────────── */
+        .section {
+            padding: 60px 24px;
+        }
+
+        .section-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: rgba(13, 33, 71, .06);
+            color: var(--navy);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(13, 33, 71, .1);
+        }
+
+        .section-head h2 {
+            font-family: var(--font-head);
+            font-size: 1.9rem;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .access-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .access-card {
+            background: #ffffff !important;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px 20px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.25s, transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .access-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #94a3b8;
+        }
+
+        .access-card.locked::before {
+            background: #94a3b8;
+        }
+
+        .access-card.open::before {
+            background: #16a34a;
+        }
+
+        .access-card.chatbot::before {
+            background: var(--gold);
+        }
+
+        .access-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .access-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .access-card.locked .access-icon-wrap {
+            background: #f1f5f9;
+        }
+
+        .access-card.open .access-icon-wrap {
+            background: #f0fdf4;
+        }
+
+        .access-card.chatbot .access-icon-wrap {
+            background: #fefce8;
+        }
+
+        .access-card h4 {
+            font-family: var(--font-head);
+            font-size: 1rem;
+            color: #0d2147 !important;
+            font-weight: 700;
+        }
+
+        .access-card p {
+            font-size: 0.82rem;
+            color: #4b5563 !important;
+            line-height: 1.5;
+        }
+
+        .access-link {
+            margin-top: 6px;
+            display: inline-block;
+            padding: 8px 20px;
+            background: #0d2147;
+            color: #ffffff !important;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: background 0.2s;
+        }
+
+        .access-link:hover {
+            background: #091830;
+        }
+
+        .access-link-gold {
+            margin-top: 6px;
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--gold);
+            color: #0d2147 !important;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: background 0.2s;
+        }
+
+        .access-link-gold:hover {
+            background: var(--gold-d);
+        }
+
+        .access-open-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #dcfce7;
+            color: #14532d !important;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 6px;
+        }
+
+        /* ── NOTICE BOARD ─────────────────────────────────────────── */
+        .notices-section {
+            background: #f7f3eb;
+            padding: 60px 24px;
+        }
+
+        .notices-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .nb-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+            position: relative;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nb-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .nb-tag {
+            background: var(--gold);
+            color: #0d2147;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 3px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .nb-header h2 {
+            font-family: var(--font-head);
+            font-size: 1.7rem;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .nb-header p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .notice-card {
+            background: #ffffff !important;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+
+        .notice-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(3px);
+        }
+
+        .notice-bar {
+            width: 5px;
+            flex-shrink: 0;
+            background: #94a3b8;
+        }
+
+        .notice-card.priority-urgent .notice-bar {
+            background: #dc2626;
+        }
+
+        .notice-card.priority-normal .notice-bar {
+            background: #16a34a;
+        }
+
+        .notice-card.priority-info .notice-bar {
+            background: #2563eb;
+        }
+
+        .notice-body-wrap {
+            padding: 18px 22px;
+            flex: 1;
+        }
+
+        .notice-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .notice-title {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            color: #0d2147 !important;
+            font-weight: 600;
+        }
+
+        .notice-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .ntag {
+            padding: 2px 10px;
+            border-radius: 3px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            background: #e9e3d4;
+            color: #0d2147;
+        }
+
+        .ntag-urgent {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .ntag-normal {
+            background: #dcfce7;
+            color: #14532d;
+        }
+
+        .ntag-info {
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+
+        .notice-text {
+            font-size: 0.92rem;
+            color: #1a1a2e !important;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            margin-bottom: 12px;
+        }
+
+        .notice-footer-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #ede8de;
+            font-size: 0.78rem;
+            color: #4b5563;
+        }
+
+        .empty-notice {
+            background: #ffffff;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 56px 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .empty-notice .ei {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        /* ── CTA SECTION ──────────────────────────────────────────── */
+        .cta-section {
+            background: var(--navy);
+            background-image: linear-gradient(135deg, var(--navy-d), var(--navy-l));
+            padding: 60px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(-45deg, transparent, transparent 30px,
+                    rgba(201, 168, 76, .04) 30px, rgba(201, 168, 76, .04) 60px);
+        }
+
+        .cta-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-head);
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, .75);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ── FOOTER ───────────────────────────────────────────────── */
+        .site-footer {
+            background: var(--navy-d);
+            border-top: 3px solid var(--gold);
+            padding: 40px 24px 20px;
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 36px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 700px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-head);
+            color: var(--gold-l);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(201, 168, 76, .2);
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 0.83rem;
+            color: rgba(255, 255, 255, .6);
+            line-height: 1.95;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold-l);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding-top: 16px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, .35);
+        }
+
+        /* ── FLOATING CHATBOT FAB ─────────────────────────────────── */
+        .chat-fab {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .chat-bubble-wrap {
+            animation: fadeOutBubble 0.4s ease 6s forwards;
+        }
+
+        .chat-bubble {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 0.82rem;
+            color: #0d2147;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(13, 33, 71, .15);
+            white-space: nowrap;
+            position: relative;
+            animation: bubblePop 0.4s cubic-bezier(.34, 1.56, .64, 1) 0.3s both;
+        }
+
+        .chat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 22px;
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            transform: rotate(45deg);
+        }
+
+        .chat-fab-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--navy);
+            background-image: linear-gradient(135deg, var(--navy), var(--navy-l));
+            border: 3px solid var(--gold);
+            color: #ffffff;
+            font-size: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(13, 33, 71, .38);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            position: relative;
+            animation: fabBounce 0.5s cubic-bezier(.34, 1.56, .64, 1) 0.8s both;
+        }
+
+        .chat-fab-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(13, 33, 71, .45);
+        }
+
+        .chat-fab-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Pulse ring */
+        .chat-fab-btn::before {
+            content: '';
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            opacity: 0;
+            animation: pulseRing 2.5s ease-out 1.5s infinite;
+        }
+
+        .fab-badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.52rem;
+            font-weight: 800;
+            padding: 2px 5px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border: 1.5px solid #ffffff;
+        }
+
+        @keyframes bubblePop {
+            from {
+                opacity: 0;
+                transform: scale(0.7) translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes fadeOutBubble {
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        @keyframes fabBounce {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.88);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(1.55);
+                opacity: 0;
+            }
+        }
+
+        /* ── RESPONSIVE ───────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .util-bar {
+                display: none;
+            }
+
+            .header-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.85rem;
+            }
+
+            .stats-inner {
+                gap: 24px;
+            }
+
+            .chat-fab {
+                bottom: 18px;
+                right: 18px;
+            }
+
+            .chat-fab-btn {
+                width: 56px;
+                height: 56px;
+                font-size: 1.45rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-actions {
+                display: none;
+            }
+
+            .hero {
+                padding: 44px 16px;
+            }
+
+            .section {
+                padding: 40px 16px;
+            }
+
+            .notices-section {
+                padding: 40px 16px;
+            }
+
+            .cta-section {
+                padding: 44px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- UTILITY BAR -->
+    <div class="util-bar">
+        <div class="util-inner">
+            <div class="util-left">
+                <span>📞 +91 7894391500</span>
+                <span>✉️ angul.creative@gmail.com</span>
+            </div>
+            <div class="util-right">
+                <a href="https://www.facebook.com/creativetechnocollege.angul/" target="_blank">📘 Facebook</a>
+                <a href="https://www.instagram.com/creative_techno_college_angul/" target="_blank">📷 Instagram</a>
+                <a href="https://creativecollege.in/" target="_blank">🌐 Official Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+        <div class="header-inner">
+            <div class="header-logo">🎓</div>
+            <div class="header-text">
+                <h1>Creative Techno College</h1>
+                <p>Angul, Odisha &nbsp;·&nbsp; Estd. 2009 &nbsp;·&nbsp; Affiliated to Utkal University &nbsp;·&nbsp;
+                    Approved by AICTE</p>
+            </div>
+            <div class="header-actions">
+                <a href="{{ url_for('student.chatbot_visitor') }}" class="btn-outline-gold">💬 Chatbot</a>
+                <a href="{{ url_for('auth.login') }}" class="btn-fill-gold">🔑 Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <div class="nav-inner">
+            <a href="{{ url_for('student.public_notices') }}" class="nav-item active">📢 Notices</a>
+            <a href="{{ url_for('auth.login') }}" class="nav-item">📊 Results</a>
+            <a href="{{ url_for('auth.login') }}" class="nav-item">📝 Assignments</a>
+            <a href="{{ url_for('student.chatbot_visitor') }}" class="nav-item">💬 Enquiry</a>
+            <a href="https://creativecollege.in/" target="_blank" class="nav-item">🌐 Website</a>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">✦ Official Student Portal</div>
+            <h2>Welcome to <span>Creative Techno College</span></h2>
+            <p>Your gateway to results, assignments, and notices. Empowering students of Angul since 2009.</p>
+            <div class="hero-btns">
+                <a href="{{ url_for('auth.login') }}" class="hero-btn-primary">🔑 Student Login</a>
+                <a href="{{ url_for('student.chatbot_visitor') }}" class="hero-btn-outline">💬 Ask Chatbot</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <div class="stats-strip">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-num">2009</div>
+                <div class="stat-lbl">Established</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">4</div>
+                <div class="stat-lbl">Programmes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">15+</div>
+                <div class="stat-lbl">Years of Excellence</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">Utkal</div>
+                <div class="stat-lbl">University Affiliated</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">AICTE</div>
+                <div class="stat-lbl">Approved</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCESS CARDS -->
+    <section class="section" style="background:#ffffff;">
+        <div class="section-inner">
+            <div class="section-head">
+                <div class="section-label">Portal Access</div>
+                <h2>What would you like to do?</h2>
+                <p>Login to access your academic records, or explore public resources below.</p>
+            </div>
+            <div class="access-grid">
+
+                <div class="access-card locked">
+                    <div class="access-icon-wrap">📊</div>
+                    <h4>Examination Results</h4>
+                    <p>View your UT1, UT2 &amp; Internal marks for each semester</p>
+                    <a href="{{ url_for('auth.login') }}" class="access-link">Login to View →</a>
+                </div>
+
+                <div class="access-card locked">
+                    <div class="access-icon-wrap">📝</div>
+                    <h4>Assignments</h4>
+                    <p>Download and submit your course assignments on time</p>
+                    <a href="{{ url_for('auth.login') }}" class="access-link">Login to View →</a>
+                </div>
+
+                <div class="access-card open">
+                    <div class="access-icon-wrap">📢</div>
+                    <h4>Notice Board</h4>
+                    <p>Public announcements from the college administration</p>
+                    <span class="access-open-tag">✅ Currently Viewing</span>
+                </div>
+
+                <div class="access-card chatbot">
+                    <div class="access-icon-wrap">💬</div>
+                    <h4>Enquiry Chatbot</h4>
+                    <p>Ask about admissions, courses, fees &amp; facilities instantly</p>
+                    <a href="{{ url_for('student.chatbot_visitor') }}" class="access-link-gold">Ask Now →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTICE BOARD -->
+    <section class="notices-section">
+        <div class="notices-inner">
+            <div class="nb-header">
+                <div>
+                    <div class="nb-tag">OFFICIAL</div>
+                    <h2>Notice Board</h2>
+                    <p>Announcements &amp; Circulars — Creative Techno College, Angul</p>
+                </div>
+            </div>
+
+            {% if notices %}
+            {% for n in notices %}
+            <div class="notice-card priority-{{ n.priority }}">
+                <div class="notice-bar"></div>
+                <div class="notice-body-wrap">
+                    <div class="notice-meta-row">
+                        <div class="notice-title">{{ n.title }}</div>
+                        <div class="notice-tags">
+                            <span class="ntag ntag-{{ n.priority }}">{{ n.priority | upper }}</span>
+                            {% if n.target != 'ALL' %}
+                            <span class="ntag">{{ n.target }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="notice-text">{{ n.body }}</div>
+                    <div class="notice-footer-row">
+                        <span>📅 {{ n.created_at.strftime('%d %B %Y') }}</span>
+                        {% if n.expires_at %}
+                        <span>⏳ Expires: {{ n.expires_at.strftime('%d %b %Y') }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty-notice">
+                <div class="ei">📭</div>
+                <p>No public notices at the moment. Please check back later.</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-section">
+        <div class="cta-inner">
+            <h2>Are you a student of CTC?</h2>
+            <p>Login to access your complete academic portal — personalised results, assignments, and notices.</p>
+            <div class="cta-btns">
+                <a href="{{ url_for('auth.login') }}" class="hero-btn-primary">🔑 Student Login</a>
+                <a href="{{ url_for('student.chatbot_visitor') }}" class="hero-btn-outline">💬 Talk to Chatbot</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>🎓 Creative Techno College</h4>
+                    <p>A premier private degree college in Angul, Odisha offering BCA, BBA, B.Sc. CS &amp; B.Sc. DS
+                        programmes. Affiliated to Utkal University and approved by AICTE.</p>
+                    <p style="margin-top:10px;">📍 Baluakata, Saradhapur, Angul, Odisha — 759129</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="{{ url_for('auth.login') }}">Student Login</a>
+                    <a href="{{ url_for('student.public_notices') }}">Notice Board</a>
+                    <a href="{{ url_for('student.chatbot_visitor') }}">Enquiry Chatbot</a>
+                    <a href="https://creativecollege.in/" target="_blank">Official Website</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <a href="tel:+917894391500">📞 +91 7894391500</a>
+                    <a href="mailto:angul.creative@gmail.com">✉️ angul.creative@gmail.com</a>
+                    <a href="https://www.facebook.com/creativetechnocollege.angul/" target="_blank">📘 Facebook</a>
+                    <a href="https://www.instagram.com/creative_techno_college_angul/" target="_blank">📷 Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2009–2026 Creative Techno College, Angul. All rights reserved.
+                &nbsp;·&nbsp; Affiliated to Utkal University &nbsp;·&nbsp; Approved by AICTE
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING CHATBOT WIDGET (inline panel — no page redirect) -->
+    <div id="ctcChatWidget" data-logged="false" data-student="false" data-endpoint="/chat/public">
+
+        <!-- Panel -->
+        <div id="ctcChatPanel" class="ctc-panel" role="dialog" aria-label="College Chatbot" aria-hidden="true">
+            <div class="ctc-panel-header">
+                <div class="ctc-panel-title">
+                    <span>🎓</span>
+                    <div>
+                        <strong>College Chatbot</strong>
+                        <span class="ctc-online-dot"></span>
+                        <div class="ctc-subtitle">Ask me anything about CTC</div>
+                    </div>
+                </div>
+                <button class="ctc-close-btn" onclick="ctcToggleChat()" aria-label="Close">✕</button>
+            </div>
+            <div class="ctc-chat-box" id="ctcChatBox" role="log" aria-live="polite">
+                <div class="ctc-bot-msg ctc-fade">
+                    Hello! 👋 Ask me about admissions, courses, fees, hostel, or placement.
+                    <br><small style="color:#888;font-size:0.78rem;">
+                        💡 <a href="/login" style="color:#0d2147;">Login</a> to access your results &amp; assignments.
+                    </small>
+                </div>
+            </div>
+            <div class="ctc-quick-bar" id="ctcQuickBar">
+                <button class="ctc-qbtn" onclick="ctcSendQuick('About College')">About</button>
+                <button class="ctc-qbtn" onclick="ctcSendQuick('Courses')">Courses</button>
+                <button class="ctc-qbtn" onclick="ctcSendQuick('Admission')">Admission</button>
+                <button class="ctc-qbtn" onclick="ctcSendQuick('Hostel')">Hostel</button>
+                <button class="ctc-qbtn" onclick="ctcSendQuick('Placement')">Placement</button>
+            </div>
+            <div class="ctc-input-row">
+                <input type="text" id="ctcInput" placeholder="Ask something…" maxlength="500" autocomplete="off"
+                    onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ctcSend();}" />
+                <button onclick="ctcSend()" aria-label="Send">&#10148;</button>
+            </div>
+        </div>
+
+        <!-- FAB -->
+        <button class="ctc-fab" id="ctcFab" onclick="ctcToggleChat()" aria-label="Open chatbot">
+            <span class="ctc-fab-icon" id="ctcFabIcon">💬</span>
+            <span class="ctc-fab-label">Chat</span>
+            <span class="ctc-unread" id="ctcUnread" style="display:none">1</span>
+        </button>
+    </div>
+
+    <style>
+        .ctc-fab {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 13px 22px 13px 18px;
+            font-size: .88rem;
+            font-weight: 700;
+            font-family: var(--font-body);
+            letter-spacing: .4px;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(13, 33, 71, .38);
+            border-bottom: 3px solid var(--gold);
+            transition: transform .2s, box-shadow .2s, background .2s;
+            user-select: none
+        }
+
+        .ctc-fab:hover {
+            background: var(--navy-d);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(13, 33, 71, .45)
+        }
+
+        .ctc-fab:active {
+            transform: scale(.97)
+        }
+
+        .ctc-fab-icon {
+            font-size: 1.25rem;
+            line-height: 1
+        }
+
+        .ctc-fab-label {
+            text-transform: uppercase;
+            font-size: .76rem;
+            letter-spacing: .5px
+        }
+
+        .ctc-unread {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            background: #dc2626;
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            animation: ctcPulse 1.5s infinite
+        }
+
+        .ctc-panel {
+            position: fixed;
+            bottom: 90px;
+            right: 28px;
+            z-index: 9998;
+            width: 360px;
+            height: 520px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 16px 48px rgba(13, 33, 71, .22);
+            border: 1px solid rgba(201, 168, 76, .3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px) scale(.96);
+            pointer-events: none;
+            transition: opacity .22s ease, transform .22s ease
+        }
+
+        .ctc-panel.ctc-open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all
+        }
+
+        .ctc-panel-header {
+            background: var(--navy);
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--gold);
+            flex-shrink: 0
+        }
+
+        .ctc-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem
+        }
+
+        .ctc-panel-title strong {
+            display: block;
+            font-size: .92rem;
+            font-family: var(--font-head);
+            color: #fff;
+            line-height: 1.2
+        }
+
+        .ctc-subtitle {
+            font-size: .72rem;
+            color: rgba(255, 255, 255, .65);
+            font-weight: 400
+        }
+
+        .ctc-online-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin-left: 5px;
+            vertical-align: middle;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, .3);
+            animation: ctcPulse 2s infinite
+        }
+
+        .ctc-close-btn {
+            background: rgba(255, 255, 255, .12);
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s;
+            flex-shrink: 0
+        }
+
+        .ctc-close-btn:hover {
+            background: rgba(255, 255, 255, .25)
+        }
+
+        .ctc-chat-box {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            background: #f4f0e8;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scroll-behavior: smooth
+        }
+
+        .ctc-chat-box::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .ctc-chat-box::-webkit-scrollbar-thumb {
+            background: #c4b99a;
+            border-radius: 10px
+        }
+
+        .ctc-bot-msg,
+        .ctc-user-msg {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: .88rem;
+            line-height: 1.55;
+            word-wrap: break-word
+        }
+
+        .ctc-bot-msg {
+            background: #fff;
+            color: #1a1a2e;
+            align-self: flex-start;
+            border-bottom-left-radius: 3px;
+            box-shadow: 0 2px 6px rgba(13, 33, 71, .08);
+            border: 1px solid #e8e1d4
+        }
+
+        .ctc-user-msg {
+            background: var(--navy);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 3px
+        }
+
+        .ctc-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #9ca3af;
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: ctcBounce 1.4s infinite
+        }
+
+        .ctc-dot:nth-child(2) {
+            animation-delay: .2s
+        }
+
+        .ctc-dot:nth-child(3) {
+            animation-delay: .4s
+        }
+
+        .ctc-fade {
+            animation: ctcFadeIn .3s ease
+        }
+
+        @keyframes ctcFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes ctcBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: .5
+            }
+
+            30% {
+                transform: translateY(-7px);
+                opacity: 1
+            }
+        }
+
+        @keyframes ctcPulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.15)
+            }
+        }
+
+        .ctc-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-self: flex-start;
+            max-width: 82%
+        }
+
+        .ctc-link-btn {
+            display: inline-block;
+            padding: 7px 14px;
+            background: #fff;
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+            border-radius: 20px;
+            font-size: .8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all .18s;
+            text-align: center
+        }
+
+        .ctc-link-btn:hover {
+            background: var(--navy);
+            color: #fff;
+            text-decoration: none
+        }
+
+        .ctc-sugg-wrap {
+            align-self: flex-start;
+            max-width: 90%
+        }
+
+        .ctc-sugg-label {
+            font-size: .72rem;
+            color: #4b5563;
+            font-style: italic;
+            margin-bottom: 5px
+        }
+
+        .ctc-sugg-chip {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1e3a8a;
+            border: 1px solid #3b82f6;
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: .75rem;
+            font-weight: 600;
+            margin: 3px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: all .18s
+        }
+
+        .ctc-sugg-chip:hover {
+            background: #1e3a8a;
+            color: #fff
+        }
+
+        .ctc-quick-bar {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            overflow-x: auto;
+            background: #faf7f0;
+            border-top: 1px solid #e8e1d4;
+            border-bottom: 1px solid #e8e1d4;
+            flex-shrink: 0
+        }
+
+        .ctc-quick-bar::-webkit-scrollbar {
+            height: 3px
+        }
+
+        .ctc-quick-bar::-webkit-scrollbar-thumb {
+            background: #c4b99a;
+            border-radius: 10px
+        }
+
+        .ctc-qbtn {
+            flex-shrink: 0;
+            padding: 5px 13px;
+            font-size: .76rem;
+            background: #fff;
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: var(--font-body);
+            transition: all .18s;
+            white-space: nowrap
+        }
+
+        .ctc-qbtn:hover {
+            background: var(--navy);
+            color: #fff
+        }
+
+        .ctc-input-row {
+            display: flex;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #fff;
+            border-top: 1px solid #e8e1d4;
+            flex-shrink: 0
+        }
+
+        .ctc-input-row input {
+            flex: 1;
+            padding: 9px 16px;
+            border: 1.5px solid #d6cdb8;
+            border-radius: 20px;
+            font-size: .88rem;
+            font-family: var(--font-body);
+            color: #1a1a2e;
+            background: #fff;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s
+        }
+
+        .ctc-input-row input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, .18)
+        }
+
+        .ctc-input-row input::placeholder {
+            color: #9ca3af
+        }
+
+        .ctc-input-row button {
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .18s, transform .1s
+        }
+
+        .ctc-input-row button:hover {
+            background: var(--navy-d)
+        }
+
+        .ctc-input-row button:active {
+            transform: scale(.92)
+        }
+
+        @media(max-width:480px) {
+            .ctc-panel {
+                width: calc(100vw - 24px);
+                right: 12px;
+                bottom: 80px;
+                height: 72vh
+            }
+
+            .ctc-fab {
+                right: 16px;
+                bottom: 18px;
+                padding: 11px 18px 11px 14px
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            const ENDPOINT = '/chat/public';
+            let isOpen = false, isBusy = false, unreadCnt = 0;
+            const panel = document.getElementById('ctcChatPanel');
+            const chatBox = document.getElementById('ctcChatBox');
+            const input = document.getElementById('ctcInput');
+            const fabIcon = document.getElementById('ctcFabIcon');
+            const unreadEl = document.getElementById('ctcUnread');
+
+            /* ── Toggle ── */
+            window.ctcToggleChat = function () {
+                isOpen = !isOpen;
+                panel.classList.toggle('ctc-open', isOpen);
+                panel.setAttribute('aria-hidden', String(!isOpen));
+                fabIcon.textContent = isOpen ? '✕' : '💬';
+                if (isOpen) { unreadCnt = 0; unreadEl.style.display = 'none'; input.focus(); ctcScroll(); }
+            };
+
+            function ctcScroll() { chatBox.scrollTop = chatBox.scrollHeight; }
+
+            function ctcAppend(html, cls) {
+                const d = document.createElement('div');
+                d.className = cls + ' ctc-fade'; d.innerHTML = html;
+                chatBox.appendChild(d); ctcScroll(); return d;
+            }
+
+            function ctcShowTyping() {
+                const d = document.createElement('div');
+                d.className = 'ctc-bot-msg ctc-fade'; d.id = 'ctcTyping';
+                d.innerHTML = '<span class="ctc-dot"></span><span class="ctc-dot"></span><span class="ctc-dot"></span>';
+                chatBox.appendChild(d); ctcScroll();
+            }
+            function ctcHideTyping() { const t = document.getElementById('ctcTyping'); if (t) t.remove(); }
+
+            function ctcRenderLinks(links) {
+                if (!links || !links.length) return;
+                const w = document.createElement('div'); w.className = 'ctc-links ctc-fade';
+                links.forEach(l => {
+                    const a = document.createElement('a');
+                    a.href = l.url; a.textContent = l.label;
+                    a.className = 'ctc-link-btn'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                    w.appendChild(a);
+                });
+                chatBox.appendChild(w); ctcScroll();
+            }
+
+            function ctcRenderSuggestions(suggs) {
+                if (!suggs || !suggs.length) return;
+                chatBox.querySelectorAll('.ctc-sugg-wrap').forEach(e => e.remove());
+                const w = document.createElement('div'); w.className = 'ctc-sugg-wrap ctc-fade';
+                const lbl = document.createElement('div'); lbl.className = 'ctc-sugg-label'; lbl.textContent = 'People also ask:'; w.appendChild(lbl);
+                suggs.forEach(s => { const b = document.createElement('button'); b.className = 'ctc-sugg-chip'; b.textContent = s; b.onclick = () => ctcSendQuick(s); w.appendChild(b); });
+                chatBox.appendChild(w); ctcScroll();
+            }
+
+            function ctcBumpUnread() {
+                if (!isOpen) { unreadCnt++; unreadEl.textContent = unreadCnt; unreadEl.style.display = 'flex'; }
+            }
+
+            /* ── Typewriter HTML reveal ── */
+            async function ctcTypewriterHTML(el, html, speed) {
+                el.innerHTML = '';
+                const tmp = document.createElement('div');
+                tmp.innerHTML = html;
+                async function reveal(src, dst) {
+                    for (const child of src.childNodes) {
+                        if (child.nodeType === Node.TEXT_NODE) {
+                            const words = child.textContent.split(/(\s+)/);
+                            for (const word of words) {
+                                dst.appendChild(document.createTextNode(word));
+                                ctcScroll();
+                                if (word.trim()) await new Promise(r => setTimeout(r, speed));
+                            }
+                        } else {
+                            const clone = child.cloneNode(false);
+                            dst.appendChild(clone);
+                            await reveal(child, clone);
+                        }
+                    }
+                }
+                await reveal(tmp, el);
+                ctcScroll();
+            }
+
+            /* ══════════════════════════════════════════════════════════════
+               ctcBuildCard — full CARD_STYLES from chat2.js
+            ══════════════════════════════════════════════════════════════ */
+            function ctcBuildCard(text, topic) {
+
+                const CARD_STYLES = {
+                    person: { icon: '👤', color: '#0d2147', bg: '#eef2ff' },
+                    course: { icon: '🎓', color: '#1565c0', bg: '#e3f2fd' },
+                    hostel: { icon: '🏠', color: '#2e7d32', bg: '#e8f5e9' },
+                    placement: { icon: '💼', color: '#6a1b9a', bg: '#f3e5f5' },
+                    admission: { icon: '📋', color: '#e65100', bg: '#fff3e0' },
+                    facilities: { icon: '🏛️', color: '#00695c', bg: '#e0f2f1' },
+                    contact: { icon: '📞', color: '#c62828', bg: '#ffebee' },
+                    about: { icon: 'ℹ️', color: '#1565c0', bg: '#e3f2fd' },
+                    social: { icon: '🌐', color: '#1a237e', bg: '#e8eaf6' },
+                    fees: { icon: '💰', color: '#f57f17', bg: '#fffde7' },
+                    default: { icon: '💬', color: '#37474f', bg: '#f5f5f5' },
+                };
+
+                function detectType(text, topic) {
+                    const t = (text + ' ' + (topic || '')).toLowerCase();
+                    if (/principal|vice.?principal|dean|chairman|director|warden|officer|manoj|krishnasis|bhabani|gyanendra/.test(t)) return 'person';
+                    if (/established|affiliated|aicte|utkal|private|government|about/.test(t)) return 'about';
+                    if (/bca|bba|b\.sc|bachelor|course|program|degree|data science|computer/.test(t)) return 'course';
+                    if (/hostel|accommodation|dormitory|boys hostel|girls hostel|boarding/.test(t)) return 'hostel';
+                    if (/placement|recruiter|tcs|infosys|wipro|capgemini|job|career|lpa/.test(t)) return 'placement';
+                    if (/admission|apply|eligib|document|certificate|enroll|registration|entrance/.test(t)) return 'admission';
+                    if (/facilit|lab|library|wifi|internet|canteen|bus|transport|sport/.test(t)) return 'facilities';
+                    if (/phone|email|contact|call|reach|office/.test(t)) return 'contact';
+                    if (/fee|cost|tuition|scholarship|payment/.test(t)) return 'fees';
+                    if (/facebook|instagram|social|website|online/.test(t)) return 'social';
+                    return 'default';
+                }
+
+                const type = detectType(text, topic);
+                const style = CARD_STYLES[type] || CARD_STYLES.default;
+
+                function pipeSplit(s) { return s.split('|').map(x => x.trim()).filter(Boolean); }
+                const subpointLines = text.split('\n').filter(l => /^[•\-]/.test(l.trim()));
+                const hasSubpoints = subpointLines.length >= 2;
+
+                function header(label) {
+                    return `<div class="ctc-card-header" style="background:${style.color}">
+                        <span>${style.icon}</span><span>${label}</span>
+                    </div>`;
+                }
+
+                /* ── Person card ── */
+                if (type === 'person') {
+                    if (text.includes('|') && text.match(/Ph:/)) {
+                        const people = pipeSplit(text);
+                        const rows = people.map(p => {
+                            const ph = p.match(/Ph:\s*(\+?[\d\s]{10,})/);
+                            const nm = p.replace(/Ph:.*/, '').replace(/—/, '').trim();
+                            return `<div class="ctc-person-row">
+                                <span class="ctc-person-name">👤 ${nm}</span>
+                                ${ph ? `<a href="tel:+91${ph[1].replace(/\D/g, '')}" class="ctc-person-phone">📞 ${ph[1].trim()}</a>` : ''}
+                            </div>`;
+                        }).join('');
+                        return `<div class="ctc-card ctc-card-person">${header('Contact Details')}<div class="ctc-card-body">${rows}</div></div>`;
+                    }
+                    const parts = text.split('|').map(s => s.trim());
+                    const mainText = parts[0];
+                    const nameMatch = mainText.match(/^(Mr\.|Ms\.|Er\.|Dr\.)\s+[\w\s]+/i);
+                    const name = nameMatch ? nameMatch[0].trim() : '';
+                    const phoneMatch = text.match(/Phone[:\s]+(\+?\d[\d\s]{9,})/i);
+                    const emailMatch = text.match(/Email[:\s]+([\w._%+\-]+@[\w.\-]+\.[a-z]{2,})/i);
+                    const roleMatch = text.match(/Role[:\s]+([^|]+)/i);
+                    const phone = phoneMatch ? phoneMatch[1].trim().replace(/\s/g, '') : '';
+                    const email = emailMatch ? emailMatch[1].trim() : '';
+                    const role = roleMatch ? roleMatch[1].trim() : '';
+                    const desc = mainText.replace(/Phone:.*/i, '').replace(/Email:.*/i, '').trim();
+                    let sub = `<div class="ctc-subpoint"><span class="ctc-sub-icon">👤</span><span>${desc}</span></div>`;
+                    if (role) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">🏷️</span><span><strong>Role:</strong> ${role}</span></div>`;
+                    if (phone) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">📞</span><span><strong>Phone:</strong> <a href="tel:${phone}" class="ctc-inline-link">${phone}</a></span></div>`;
+                    if (email) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">📧</span><span><strong>Email:</strong> <a href="mailto:${email}" class="ctc-inline-link">${email}</a></span></div>`;
+                    return `<div class="ctc-card ctc-card-person">${header(name || 'College Personnel')}<div class="ctc-card-body ctc-subpoints-body">${sub}</div></div>`;
+                }
+
+                /* ── Course card ── */
+                if (type === 'course') {
+                    if (/4 programs|offers:/i.test(text)) {
+                        const COURSE_META = [
+                            { pattern: /BCA/i, code: 'BCA', icon: '💻', label: 'Bachelor of Computer Applications' },
+                            { pattern: /BBA/i, code: 'BBA', icon: '📊', label: 'Bachelor of Business Administration' },
+                            { pattern: /B\.Sc\.?\s*CS|Computer Science/i, code: 'B.Sc CS', icon: '🖥️', label: 'B.Sc Computer Science' },
+                            { pattern: /B\.Sc\.?\s*DS|Data Science/i, code: 'B.Sc DS', icon: '📈', label: 'B.Sc Data Science' },
+                        ];
+                        const listPart = text.replace(/^.*?(?:programs?|offers?):\s*/i, '').replace(/\.\s*All are.*$/i, '');
+                        const courses = [];
+                        for (const seg of listPart.split(/,\s*/)) {
+                            if (!seg.trim()) continue;
+                            const parens = [...seg.matchAll(/\(([^)]+)\)/g)].map(m => m[1].trim());
+                            const dur = parens.find(p => /year/i.test(p)) || parens[parens.length - 1] || '';
+                            const durFmt = dur.replace(/\b\w/g, c => c.toUpperCase());
+                            const meta = COURSE_META.find(m => m.pattern.test(seg)) || null;
+                            if (!meta) continue;
+                            courses.push({ code: meta.code, full: meta.label, icon: meta.icon, dur: durFmt });
+                        }
+                        const rows = courses.map((c, i) => `
+                            <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;
+                                background:${i % 2 === 0 ? style.bg : '#fff'};border-radius:8px;margin-bottom:6px;
+                                border-left:4px solid ${style.color};">
+                                <span style="font-size:1.4rem;flex-shrink:0">${c.icon}</span>
+                                <div style="flex:1;min-width:0">
+                                    <div style="font-weight:700;color:${style.color};font-size:.9rem">${c.code}</div>
+                                    <div style="color:#555;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.full}</div>
+                                </div>
+                                <span style="background:${style.bg};color:${style.color};font-size:.72rem;font-weight:700;
+                                    padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0">⏱ ${c.dur}</span>
+                            </div>`).join('');
+                        return `<div class="ctc-card ctc-card-course">${header('Programs Offered')}
+                            <div class="ctc-card-body" style="padding:10px">${rows}
+                                <div style="font-size:.72rem;color:#999;text-align:center;margin-top:2px">All programs are full-time</div>
+                            </div></div>`;
+                    }
+                    const courses = pipeSplit(text);
+                    if (courses.length >= 2) {
+                        const items = courses.map(c => `<div style="padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:.85rem;">${style.icon} ${c}</div>`).join('');
+                        return `<div class="ctc-card ctc-card-course">${header('Courses')}<div class="ctc-card-body">${items}</div></div>`;
+                    }
+                    return `<div class="ctc-card ctc-card-course">${header('Course Details')}<div class="ctc-card-body"><p class="ctc-card-text">${text}</p></div></div>`;
+                }
+
+                /* ── Hostel card ── */
+                if (type === 'hostel') {
+                    const items = [
+                        { icon: '🏠', label: 'Boys Hostel', desc: 'Located in Angul city near college' },
+                        { icon: '🏠', label: 'Girls Hostel', desc: 'Located at Baluakata campus' },
+                        { icon: '🚌', label: 'Transport', desc: 'College bus available for students' },
+                    ];
+                    const rows = items.map(i => `<div class="ctc-hostel-row"><span class="ctc-hostel-icon">${i.icon}</span><div><strong>${i.label}</strong><br><small>${i.desc}</small></div></div>`).join('');
+                    return `<div class="ctc-card ctc-card-hostel">${header('Hostel & Accommodation')}
+                        <div class="ctc-card-body">${rows}<p class="ctc-card-note">${text.replace(/^[•\-].*/gm, '').trim()}</p></div></div>`;
+                }
+
+                /* ── Placement card ── */
+                if (type === 'placement') {
+                    const recruiters = ['TCS', 'Capgemini', 'Wipro', 'LTI', 'Deloitte', 'Infosys', 'Cognizant'];
+                    const chips = recruiters.map(r => `<span class="ctc-recruiter-chip">${r}</span>`).join('');
+                    return `<div class="ctc-card ctc-card-placement">${header('Placement & Career')}
+                        <div class="ctc-card-body">
+                            <p class="ctc-card-text">${text.replace(/Top recruiters:.*/is, '').trim()}</p>
+                            <div class="ctc-recruiters-label">🏢 Top Recruiters</div>
+                            <div class="ctc-recruiters-grid">${chips}</div>
+                        </div></div>`;
+                }
+
+                /* ── Admission card ── */
+                if (type === 'admission') {
+                    const pts = subpointLines.length
+                        ? subpointLines.map(l => `<div class="ctc-subpoint"><span class="ctc-sub-icon">📌</span><span>${l.replace(/^[•\-]\s*/, '')}</span></div>`).join('')
+                        : `<div class="ctc-subpoint"><span class="ctc-sub-icon">📋</span><span>${text}</span></div>`;
+                    return `<div class="ctc-card">${header('Admission Info')}<div class="ctc-card-body ctc-subpoints-body" style="background:${style.bg}">${pts}</div></div>`;
+                }
+
+                /* ── Facilities card ── */
+                if (type === 'facilities') {
+                    const fItems = pipeSplit(text);
+                    const fIcons = ['📚', '💻', '⚽', '🚌', '🍽️', '🏠', '🎯', '💼'];
+                    const rows = fItems.map((item, i) => `<div class="ctc-facility-row"><span class="ctc-facility-icon">${fIcons[i] || '✅'}</span><span>${item}</span></div>`).join('');
+                    return `<div class="ctc-card ctc-card-facilities">${header('Campus Facilities')}<div class="ctc-card-body">${rows}</div></div>`;
+                }
+
+                /* ── Contact card ── */
+                if (type === 'contact') {
+                    const pts = pipeSplit(text);
+                    const rows = pts.length >= 2
+                        ? pts.map(p => { const [k, ...v] = p.split(':'); return v.length ? `<div class="ctc-subpoint"><span class="ctc-sub-icon">📞</span><span><strong>${k.trim()}:</strong> ${v.join(':').trim()}</span></div>` : `<div class="ctc-subpoint"><span class="ctc-sub-icon">📞</span><span>${p}</span></div>`; }).join('')
+                        : `<div class="ctc-subpoint"><span class="ctc-sub-icon">📞</span><span>${text}</span></div>`;
+                    return `<div class="ctc-card">${header('Contact')}<div class="ctc-card-body ctc-subpoints-body">${rows}</div></div>`;
+                }
+
+                /* ── Fees card ── */
+                if (type === 'fees') {
+                    return `<div class="ctc-card">${header('Fees & Scholarships')}<div class="ctc-card-body" style="background:${style.bg}"><p class="ctc-card-text">${text}</p></div></div>`;
+                }
+
+                /* ── About card ── */
+                if (type === 'about') {
+                    const estMatch = text.match(/Established[:\s]+([\d]+)/i);
+                    const affMatch = text.match(/Affiliated to[:\s]+([^.]+)/i);
+                    const aprMatch = text.match(/Approval[:\s]+([^.]+)/i);
+                    const phMatch = text.match(/Phone[:\s]+(\+?\d[\d\s]{9,})/i);
+                    const webMatch = text.match(/Website[:\s]+(https?:\/\/[^\s|]+)/i);
+                    const locMatch = text.match(/Located at ([^.]+)/i);
+                    const desc = text.split('.')[0].trim();
+                    let sub = `<div class="ctc-subpoint"><span class="ctc-sub-icon">🏛️</span><span>${desc}.</span></div>`;
+                    if (estMatch) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">📅</span><span><strong>Established:</strong> ${estMatch[1]}</span></div>`;
+                    if (affMatch) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">🎓</span><span><strong>Affiliated to:</strong> ${affMatch[1].trim()}</span></div>`;
+                    if (aprMatch) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">✅</span><span><strong>Approved by:</strong> AICTE</span></div>`;
+                    if (locMatch) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">📍</span><span><strong>Address:</strong> ${locMatch[1].trim()}</span></div>`;
+                    if (phMatch) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">📞</span><span><strong>Phone:</strong> <a href="tel:+91${phMatch[1].replace(/\D/g, '')}" class="ctc-inline-link">${phMatch[1].trim()}</a></span></div>`;
+                    if (webMatch) sub += `<div class="ctc-subpoint"><span class="ctc-sub-icon">🌐</span><span><strong>Website:</strong> <a href="${webMatch[1]}" target="_blank" class="ctc-inline-link">${webMatch[1]}</a></span></div>`;
+                    return `<div class="ctc-card ctc-card-about">${header('Creative Techno College, Angul')}<div class="ctc-card-body ctc-subpoints-body">${sub}</div></div>`;
+                }
+
+                /* ── Bullet-point fallback ── */
+                if (hasSubpoints) {
+                    const points = subpointLines.map(l => `<div class="ctc-subpoint"><span class="ctc-sub-icon">•</span><span>${l.replace(/^[•\-]\s*/, '')}</span></div>`).join('');
+                    return `<div class="ctc-card">${header('Creative Techno College')}<div class="ctc-card-body ctc-subpoints-body">${points}</div></div>`;
+                }
+
+                /* ── Default card ── */
+                return `<div class="ctc-card ctc-card-default">${header('Creative Techno College')}
+                    <div class="ctc-card-body"><p class="ctc-card-text" style="margin:0;font-size:.88rem;line-height:1.6">${text}</p></div></div>`;
+            }
+            /* ── End ctcBuildCard ── */
+
+            /* ── Quick send ── */
+            window.ctcSendQuick = function (msg) { if (isBusy) return; input.value = msg; ctcSend(); };
+
+            /* ── Main send ── */
+            window.ctcSend = async function () {
+                if (isBusy) return;
+                const msg = input.value.trim(); if (!msg) return;
+                input.value = ''; input.disabled = true; isBusy = true;
+                ctcAppend(msg, 'ctc-user-msg');
+                ctcShowTyping();
+                chatBox.querySelectorAll('.ctc-sugg-wrap').forEach(e => e.remove());
+                try {
+                    const resp = await fetch(ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: msg })
+                    });
+                    if (!resp.ok) {
+                        ctcHideTyping();
+                        ctcAppend('Something went wrong. Please try again.', 'ctc-bot-msg');
+                        isBusy = false; input.disabled = false; input.focus(); return;
+                    }
+                    ctcHideTyping();
+
+                    const reader = resp.body.getReader();
+                    const decoder = new TextDecoder();
+                    let buf = '', full = '', topic = 'general';
+                    let finalLinks = [], finalSuggs = [];
+
+                    while (true) {
+                        const { done, value } = await reader.read(); if (done) break;
+                        buf += decoder.decode(value, { stream: true });
+                        const lines = buf.split('\n'); buf = lines.pop();
+                        for (const line of lines) {
+                            if (!line.startsWith('data: ')) continue;
+                            try {
+                                const data = JSON.parse(line.slice(6));
+                                if (data.token) full += data.token;
+                                if (data.done) {
+                                    if (data.full) full = data.full;
+                                    if (data.topic) topic = data.topic;
+                                    finalLinks = data.links || [];
+                                    finalSuggs = data.suggestions || [];
+                                }
+                            } catch (_) { }
+                        }
+                    }
+
+                    if (full) {
+                        const cardHTML = ctcBuildCard(full, topic);
+                        const cardWrap = document.createElement('div');
+                        cardWrap.className = 'ctc-bot-msg ctc-fade';
+                        chatBox.appendChild(cardWrap);
+                        await ctcTypewriterHTML(cardWrap, cardHTML, 14);
+                        ctcRenderLinks(finalLinks);
+                        ctcRenderSuggestions(finalSuggs);
+                        ctcBumpUnread();
+                        ctcScroll();
+                    }
+                } catch {
+                    ctcHideTyping();
+                    ctcAppend('Connection error. Please try again.', 'ctc-bot-msg');
+                }
+                isBusy = false; input.disabled = false; input.focus();
+            };
+
+            /* ── Trending on first open ── */
+            let trendLoaded = false;
+            const _orig = window.ctcToggleChat;
+            window.ctcToggleChat = function () {
+                _orig();
+                if (isOpen && !trendLoaded) {
+                    trendLoaded = true;
+                    fetch('/trending').then(r => r.json()).then(d => {
+                        if (!d.trending || !d.trending.length) return;
+                        const bar = document.getElementById('ctcQuickBar');
+                        d.trending.slice(0, 3).forEach(t => {
+                            const b = document.createElement('button');
+                            b.className = 'ctc-qbtn';
+                            b.textContent = '🔥 ' + t;
+                            b.onclick = () => ctcSendQuick(t);
+                            bar.appendChild(b);
+                        });
+                    }).catch(() => { });
+                }
+            };
+        })();
+    </script>
+
+</body>
+
+</html>

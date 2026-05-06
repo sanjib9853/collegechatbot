@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Creative Techno College Angul chatbot - Get instant answers about admissions, courses, facilities, and placements.">
+    <meta name="keywords" content="Creative Techno College, Angul, chatbot, admissions, BCA, BBA, BSc, Data Science">
+    <meta name="author" content="Creative Techno College, Angul">
+    <meta name="theme-color" content="#004aad">
+    <link rel="icon" type="image/x-icon" href="/static/clgimg.png">
+    <title>Creative Techno College - Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container" role="main">
+
+        <!-- Header -->
+        <div class="chat-header" role="banner">
+            <h1 style="margin:0; font-size:inherit;">🎓 College Chatbot</h1>
+            {% if current_user.is_authenticated %}
+            <div style="margin-top:4px; font-size:0.78rem; opacity:0.85;">
+                👤 {{ current_user.name }}
+                &nbsp;|&nbsp;
+                <a href="{% if current_user.role == 'admin' %}{{ url_for('admin.dashboard') }}{% else %}{{ url_for('student.dashboard') }}{% endif %}"
+                    style="color:white; text-decoration:underline;">
+                    ← Portal
+                </a>
+            </div>
+            {% else %}
+            <div style="margin-top:4px; font-size:0.78rem; opacity:0.85;">
+                👀 Visitor Mode &nbsp;|&nbsp;
+                <a href="{{ url_for('auth.login') }}" style="color:white; text-decoration:underline;">Login</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-box" id="chatBox" role="log" aria-live="polite" aria-atomic="false">
+            <div class="bot-msg">
+                Hello! 👋 How can I help you today? Ask me about courses, admissions, facilities, or placements.
+                {% if not current_user.is_authenticated %}
+                <br><br>
+                <small style="color:#888;">
+                    💡 You're in visitor mode.
+                    <a href="{{ url_for('auth.login') }}" style="color:var(--primary-color);">Login</a>
+                    to access your results, assignments and more.
+                </small>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="quick-actions" id="quickActions" role="navigation" aria-label="Quick questions">
+            <button onclick="sendQuickMsg('About College')" class="chat-link quick-btn">About</button>
+            <button onclick="sendQuickMsg('Courses')" class="chat-link quick-btn">Courses</button>
+            <button onclick="sendQuickMsg('Admission')" class="chat-link quick-btn">Admission</button>
+            <button onclick="sendQuickMsg('Hostel')" class="chat-link quick-btn">Hostel</button>
+            <button onclick="sendQuickMsg('Placement')" class="chat-link quick-btn">Placement</button>
+            {% if current_user.is_authenticated and current_user.role == 'student' %}
+            <button onclick="sendPersonalMsg('my results')" class="chat-link quick-btn personal-btn">📊 My
+                Results</button>
+            <button onclick="sendPersonalMsg('my assignments')" class="chat-link quick-btn personal-btn">📝 My
+                Assignments</button>
+            <button onclick="sendPersonalMsg('my notices')" class="chat-link quick-btn personal-btn">📢 Notices</button>
+            {% else %}
+            <button onclick="sendPersonalMsg('public notices')" class="chat-link quick-btn visitor-btn">📢
+                Notices</button>
+            {% endif %}
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input" role="search">
+            <input type="text" id="userInput" placeholder="Ask something..." aria-label="Type your question here"
+                autocomplete="off" maxlength="500" />
+            <button onclick="sendMessage()" aria-label="Send message">Send</button>
+        </div>
+
+    </div>
+
+    <div id="appConfig" data-logged-in="{{ current_user.is_authenticated | lower }}"
+        data-is-student="{{ (current_user.is_authenticated and current_user.role == 'student') | lower }}"
+        style="display:none;">
+    </div>
+
+    <script>
+        const _cfg = document.getElementById('appConfig').dataset;
+        const IS_LOGGED_IN = _cfg.loggedIn === 'true';
+        const IS_STUDENT = _cfg.isStudent === 'true';
+        const CHAT_ENDPOINT = IS_LOGGED_IN ? '/chat' : '/chat/public';
+    </script>
+
+    <script src="{{ url_for('static', filename='chat2.js') }}"></script>
+
+    <style>
+        .personal-btn {
+            background: #e3f2fd !important;
+            color: #1565c0 !important;
+            border-color: #1565c0 !important;
+        }
+
+        .personal-btn:hover {
+            background: #1565c0 !important;
+            color: white !important;
+        }
+
+        .visitor-btn {
+            background: #f3e5f5 !important;
+            color: #6a1b9a !important;
+            border-color: #6a1b9a !important;
+        }
+
+        .visitor-btn:hover {
+            background: #6a1b9a !important;
+            color: white !important;
+        }
+    </style>
+
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Notices — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <div class="portal-welcome">
+            <h2>📢 Manage Notices</h2>
+            <p>Post announcements and notices for students</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <!-- Post Notice Form -->
+        <div class="portal-form">
+            <h3>➕ Post New Notice</h3>
+            <form method="POST" action="{{ url_for('admin.notices') }}">
+
+                <div class="form-group">
+                    <label for="title">Notice Title *</label>
+                    <input type="text" id="title" name="title" placeholder="e.g. Exam Schedule for Semester 4" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="body">Notice Message *</label>
+                    <textarea id="body" name="body" rows="5" placeholder="Write the full notice content here..."
+                        required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Priority *</label>
+                        <select id="priority" name="priority" required>
+                            <option value="normal">🟢 Normal</option>
+                            <option value="urgent">🔴 Urgent</option>
+                            <option value="info">🔵 Info</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="target">Target Audience *</label>
+                        <select id="target" name="target" required>
+                            {% for c in courses %}
+                            <option value="{{ c }}">
+                                {% if c == 'ALL' %}🌐 All Students{% else %}{{ c }}{% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expires_at">Expires On <small>(optional)</small></label>
+                        <input type="datetime-local" id="expires_at" name="expires_at">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary mt-btn">📢 Post Notice</button>
+
+            </form>
+        </div>
+
+        <!-- All Notices -->
+        <div class="portal-card">
+            <div class="card-header">
+                <h3>📋 All Notices</h3>
+                <span class="view-all">{{ notices | length }} total</span>
+            </div>
+
+            {% if notices %}
+            {% for n in notices %}
+            <div class="admin-notice-item priority-{{ n.priority }}">
+                <div class="notice-top">
+                    <div class="notice-left">
+                        <h4>{{ n.title }}</h4>
+                        <p class="notice-preview">
+                            {{ n.body[:120] }}{% if n.body | length > 120 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="notice-right">
+                        <div class="notice-meta-badges">
+                            <span class="badge badge-{{ n.priority }}">{{ n.priority | upper }}</span>
+                            <span class="badge">{{ n.target }}</span>
+                            {% if n.is_active %}
+                            <span class="badge badge-normal">✅ Active</span>
+                            {% else %}
+                            <span class="badge badge-urgent">⛔ Expired</span>
+                            {% endif %}
+                        </div>
+                        <div class="notice-dates">
+                            <small>Posted: {{ n.created_at.strftime('%d %b %Y, %I:%M %p') }}</small>
+                            {% if n.expires_at %}
+                            <br><small>Expires: {{ n.expires_at.strftime('%d %b %Y') }}</small>
+                            {% endif %}
+                        </div>
+                        <form method="POST" action="{{ url_for('admin.delete_notice', nid=n.id) }}"
+                            onsubmit="return confirm('Delete this notice?')" style="margin-top: 10px;">
+                            <button type="submit" class="btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="empty-msg">No notices posted yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <style>
+        .mt-btn {
+            margin-top: 16px;
+        }
+
+        .admin-notice-item {
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 5px solid var(--border);
+            background: var(--bg);
+        }
+
+        .admin-notice-item.priority-urgent {
+            border-left-color: var(--danger);
+            background: #fff5f5;
+        }
+
+        .admin-notice-item.priority-normal {
+            border-left-color: var(--success);
+            background: #f5fff7;
+        }
+
+        .admin-notice-item.priority-info {
+            border-left-color: var(--info);
+            background: #f0f8ff;
+        }
+
+        .notice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .notice-left {
+            flex: 1;
+        }
+
+        .notice-left h4 {
+            font-size: 0.98rem;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .notice-preview {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .notice-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            min-width: 160px;
+        }
+
+        .notice-meta-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .notice-dates {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        @media (max-width: 600px) {
+            .notice-right {
+                align-items: flex-start;
+            }
+
+            .notice-dates {
+                text-align: left;
+            }
+        }
+
+        /* Dark mode intentionally disabled — portal always uses light theme */
+
+        .admin-notice-item.priority-normal {
+            background: #0f2a15;
+        }
+
+        .admin-notice-item.priority-info {
+            background: #0f1e2a;
+        }
+    </style>
+
+</body>
+
+</html>

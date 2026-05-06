@@ -1,0 +1,259 @@
+{
+  "college_info": {
+    "name": "Creative Techno College, Angul",
+    "established": "2009",
+    "type": "Private Degree College",
+    "affiliation": "Utkal University, Odisha",
+    "approval": "Approved by AICTE",
+    "recognition": "Recognized by the Government of Odisha",
+    "locations": {
+      "keywords": [
+        "adress",
+        "locasion",
+        "where",
+        "place",
+        "map",
+        "address",
+        "area",
+        "baluakata"
+      ],
+      "campus": "Baluakata, Saradhapur, Angul, Odisha, 759129, India",
+      "corporate_office": "Tamrit Colony, Angul, Odisha, India"
+    },
+    "contact": {
+      "keywords": [
+        "phone",
+        "mobile",
+        "number",
+        "email",
+        "mail",
+        "call",
+        "kontact",
+        "help line"
+      ],
+      "phone": "+91 7894391500",
+      "email": "angul.creative@gmail.com"
+    },
+    "website": {
+      "official": "https://creativecollege.in/"
+    },
+    "about": {
+      "keywords": [
+        "ctc",
+        "creative techno college",
+        "creative college",
+        "ctc angul",
+        "creative techno college angul",
+        "creative college angul",
+        "about",
+        "about college",
+        "tell me about",
+        "info",
+        "history",
+        "details",
+        "vision",
+        "mission",
+        "summary",
+        "introduction",
+        "overview",
+        "what is ctc",
+        "what is creative techno",
+        "college info",
+        "college information",
+        "college details"
+      ],
+      "description": "Creative Techno College (CTC), Angul is a private professional institution established in 2009, affiliated to Utkal University, Odisha and approved by AICTE. We offer BCA, BBA, B.Sc CS and B.Sc DS programs. Located at Baluakata, Saradhapur, Angul, Odisha, 759129, India. Phone: +91 7894391500 | Website: https://creativecollege.in/"
+    },
+    "courses_section": {
+      "keywords": [
+        "courses",
+        "programs",
+        "degrees",
+        "list",
+        "study"
+      ],
+      "type": "summary_group",
+      "display_title": "Our Professional Programs",
+      "items": [
+        {
+          "name": "Bachelor of Computer Applications (BCA)",
+          "duration": "4 years",
+          "mode": "Full-time",
+          "keywords": [
+            "bca",
+            "computer",
+            "it",
+            "software",
+            "coding"
+          ],
+          "details": "Focuses on software development and modern web technologies."
+        },
+        {
+          "name": "Bachelor of Business Administration (BBA)",
+          "duration": "4 years",
+          "mode": "Full-time",
+          "keywords": [
+            "bba",
+            "management",
+            "business",
+            "admin"
+          ],
+          "details": "Designed for future managers and entrepreneurs."
+        },
+        {
+          "name": "Bachelor of Science in Computer Science (B.Sc. CS)",
+          "duration": "4 years",
+          "mode": "Full-time",
+          "keywords": [
+            "bsc",
+            "b.sc",
+            "bsc cs",
+            "comp science",
+            "cs",
+            "science stream",
+            "science"
+          ],
+          "details": "A core program for students interested in computer systems and theory."
+        },
+        {
+          "name": "Bachelor of Science in Data Science (B.Sc. DS)",
+          "duration": "4 years",
+          "mode": "Full-time",
+          "keywords": [
+            "bsc",
+            "b.sc",
+            "data science",
+            "ds",
+            "analytics",
+            "ai",
+            "big data",
+            "science"
+          ],
+          "details": "Focused on statistics, data analysis, and artificial intelligence."
+        }
+      ]
+    },
+    "facilities": {
+      "keywords": [
+        "facilities available",
+        "college facilities",
+        "what amenities",
+        "campus facilities",
+        "infrastructure",
+        "amenities"
+      ],
+      "list": [
+        "Library with academic books and digital resources",
+        "Air-conditioned computer laboratories with internet access",
+        "Sports and recreational facilities",
+        "Transportation facility",
+        "Cafeteria",
+        "Hostel facilities for boys and girls",
+        "Soft skill and professional development programs",
+        "Placement and training cell"
+      ]
+    },
+    "placement": {
+      "keywords": [
+        "placement",
+        "plaisment",
+        "plasement",
+        "job",
+        "salary",
+        "recruitment",
+        "company",
+        "hiring",
+        "tcs",
+        "wipro",
+        "infosys",
+        "career",
+        "recruiter",
+        "placed",
+        "campus placement",
+        "placement record",
+        "placement cell",
+        "job opportunity"
+      ],
+      "description": "The college has a dedicated placement cell that supports students with internships, training, and employment opportunities.",
+      "top_recruiters": [
+        "TCS",
+        "Capgemini",
+        "Wipro",
+        "LTI",
+        "Deloitte",
+        "Infosys",
+        "Cognizant"
+      ]
+    },
+    "highlights": {
+      "keywords": [
+        "facilities",
+        "facility",
+        "hilights",
+        "hightlights",
+        "key points",
+        "features",
+        "speciality",
+        "best things",
+        "why join",
+        "specialities",
+        "highlites",
+        "hoghlights",
+        "highilites"
+      ],
+      "list": [
+        "Well-equipped campus with modern infrastructure",
+        "Experienced and qualified faculty members",
+        "Industry-focused curriculum with practical exposure",
+        "Merit-based admission process",
+        "Affiliated to Utkal University and recognized by the Government of Odisha"
+      ]
+    },
+    "social_media": {
+      "keywords": [
+        "fb",
+        "insta",
+        "facebook",
+        "instagram",
+        "online",
+        "page",
+        "social links"
+      ],
+      "facebook": "https://www.facebook.com/creativetechnocollege.angul/",
+      "instagram": "https://www.instagram.com/creative_techno_college_angul/"
+    },
+    "hostel": {
+      "keywords": [
+        "hostel",
+        "hostal",
+        "accommodation",
+        "staying",
+        "room",
+        "boys hostel",
+        "girls hostel",
+        "hostel available",
+        "place to stay",
+        "stay",
+        "boarding",
+        "residence",
+        "hosel",
+        "hostel facility",
+        "is hostel available"
+      ],
+      "description": "Yes, hostel facilities are available for both boys and girls. Boys hostel is located in Angul city near the college. Girls hostel is at Baluakata campus near the college. Contact boys hostel: Mr. Satya S. S. Dehury +91 9439137384. Contact girls hostel: Ms. Arghyarupa Behera +91 9827465376."
+    },
+    "labs": {
+      "keywords": [
+        "lab",
+        "labs",
+        "laboratory",
+        "laboratories",
+        "computer lab",
+        "how many labs",
+        "lab facility",
+        "it lab"
+      ],
+      "description": "Creative Techno College has air-conditioned computer laboratories with internet access. The college also has a library with academic books and digital resources, sports facilities, cafeteria, and a placement and training cell."
+    }
+  }
+}

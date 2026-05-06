@@ -1,0 +1,412 @@
+{
+  "general_info": [
+    {
+      "question": "What is the name of the college?",
+      "keywords": [
+        "name of college",
+        "full name",
+        "title",
+        "identity",
+        "college name"
+      ],
+      "answer": "The name of the college is Creative Techno College, Angul.",
+      "links": [
+        {
+          "label": "🌐 Official Website",
+          "url": "https://creativecollege.in/"
+        }
+      ]
+    },
+    {
+      "question": "Where is Creative Techno College located?",
+      "keywords": [
+        "location",
+        "address",
+        "map",
+        "place",
+        "where is it",
+        "directions",
+        "campus"
+      ],
+      "answer": "The college is located at Baluakata, Saradhapur, Angul, Odisha, 759129, India.",
+      "links": [
+        {
+          "label": "📍 Open in Google Maps",
+          "url": "https://www.google.com/maps/search/Creative+Techno+College+Angul"
+        }
+      ]
+    },
+    {
+      "question": "When was the college established?",
+      "keywords": [
+        "established",
+        "founded",
+        "started",
+        "year",
+        "age",
+        "old"
+      ],
+      "answer": "Creative Techno College, Angul was established in the year 2009.",
+      "links": []
+    },
+    {
+      "question": "Is the college government or private?",
+      "keywords": [
+        "government",
+        "private",
+        "sector",
+        "type of college",
+        "is it private",
+        "is it government"
+      ],
+      "answer": "Creative Techno College is a private degree college.",
+      "links": []
+    },
+    {
+      "question": "Which university is the college affiliated with?",
+      "keywords": [
+        "affiliation",
+        "university",
+        "utkal",
+        "affiliated",
+        "degree"
+      ],
+      "answer": "The college is affiliated with Utkal University, Odisha.",
+      "links": [
+        {
+          "label": "🎓 Utkal University",
+          "url": "https://utkaluniversity.ac.in/"
+        }
+      ]
+    },
+    {
+      "question": "Is the college approved by AICTE?",
+      "keywords": [
+        "aicte",
+        "approval",
+        "approved",
+        "recognition"
+      ],
+      "answer": "Yes, the college is approved by AICTE and recognized by the Government of Odisha.",
+      "links": []
+    },
+    {
+      "question": "Where is the girls hostel located?",
+      "keywords": [
+        "girls hostel",
+        "ladies hostel",
+        "female hostel",
+        "accommodation"
+      ],
+      "answer": "The girls hostel is located at the Baluakata Hostel Campus near the college.",
+      "links": []
+    },
+    {
+      "question": "Where is the boys hostel located?",
+      "keywords": [
+        "boys hostel",
+        "mens hostel",
+        "male hostel",
+        "accommodation"
+      ],
+      "answer": "The boys hostel is located in Angul city near the college office.",
+      "links": []
+    },
+    {
+      "question": "Who is the principal of the college?",
+      "keywords": [
+        "principal",
+        "head",
+        "Krishnasis Mishra",
+        "boss"
+      ],
+      "answer": "The principal of Creative Techno College is Mr. Krishnasis Mishra.",
+      "links": []
+    },
+    {
+      "question": "Who is the vice principal of the college?",
+      "keywords": [
+        "vice principal",
+        "vice-principal",
+        "head",
+        "Bhabani",
+        "Mr. Bhabani Sankar Sahoo",
+        "boss"
+      ],
+      "answer": "The principal of Creative Techno College is Mr. Bhabani Sankar Sahoo.",
+      "links": []
+    },
+    {
+      "question": "Who is the placement in-charge?",
+      "keywords": [
+        "placement",
+        "job",
+        "recruitment",
+        "head",
+        "in-charge",
+        "Bhabani"
+      ],
+      "answer": "Mr. Bhabani Sankar Sahoo is the Placement In-Charge of the college.",
+      "links": [
+        {
+          "label": "💼 Placement Cell",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Placements/placement.html"
+        }
+      ]
+    },
+    {
+      "question": "What is Gymkhana?",
+      "keywords": [
+        "gymkhana",
+        "student body",
+        "council",
+        "president",
+        "extracurricular"
+      ],
+      "answer": "Gymkhana is the student body responsible for sports, cultural, and extracurricular activities. The President is Mr. Manoj Kumar Das.",
+      "links": []
+    },
+    {
+      "question": "What are the names of the clubs?",
+      "keywords": [
+        "clubs",
+        "societies",
+        "groups",
+        "techno craft",
+        "disha",
+        "sports",
+        "cultural"
+      ],
+      "answer": "The active clubs are Techno Craft, DISHA, Sports Club, and Cultural Club.",
+      "links": []
+    },
+    {
+      "question": "Does the college provide transportation facilities?",
+      "keywords": [
+        "bus",
+        "transport",
+        "van",
+        "pickup",
+        "travel",
+        "commute"
+      ],
+      "answer": "Yes, transportation facilities (college bus) are available for students.",
+      "links": []
+    },
+    {
+      "question": "What is the official website of the college?",
+      "keywords": [
+        "website",
+        "official site",
+        "web link",
+        "online",
+        "url"
+      ],
+      "answer": "The official website of the college is https://creativecollege.in/",
+      "links": [
+        {
+          "label": "🌐 Visit Website",
+          "url": "https://creativecollege.in/"
+        }
+      ]
+    },
+    {
+      "question": "How can I contact the college?",
+      "keywords": [
+        "contact",
+        "phone",
+        "email",
+        "call",
+        "mobile",
+        "support"
+      ],
+      "answer": "You can contact the college via phone at +91 7894391500. Detailed contact info is on our website.",
+      "links": [
+        {
+          "label": "📞 Call Now",
+          "url": "tel:+917894391500"
+        },
+        {
+          "label": "📧 Contact Page",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Contacts%20Page/contact.html"
+        }
+      ]
+    },
+    {
+      "question": "Tell me about Creative Techno College",
+      "keywords": [
+        "about",
+        "about college",
+        "tell me about",
+        "college info",
+        "introduction",
+        "overview",
+        "college details",
+        "what is ctc",
+        "college information",
+        "info about college",
+        "college overview",
+        "about ctc",
+        "college summary",
+        "summary",
+        "college about"
+      ],
+      "answer": "Creative Techno College (CTC), Angul is a private professional institution established in 2009, affiliated to Utkal University and approved by AICTE. We offer BCA, BBA, B.Sc CS and B.Sc DS programs. Located at Baluakata, Saradhapur, Angul, Odisha. Phone: +91 7894391500 | Website: https://creativecollege.in/",
+      "links": [
+        {
+          "label": "🌐 Official Website",
+          "url": "https://creativecollege.in/"
+        }
+      ]
+    },
+    {
+      "question": "Who is the Chairman of the college?",
+      "keywords": [
+        "chairman",
+        "owner",
+        "who is owner",
+        "owner of college",
+        "who owns",
+        "founder",
+        "gyanendra",
+        "gyanendra sahu",
+        "director",
+        "head of college",
+        "who is chairman"
+      ],
+      "answer": "Mr. Gyanendra Sahu is the Chairman of Creative Techno College, Angul.",
+      "links": [
+        {
+          "label": "📧 Contact Chairman",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Contacts%20Page/contact.html"
+        }
+      ]
+    },
+    {
+      "question": "Who is the Dean or Head of Administration?",
+      "keywords": [
+        "dean",
+        "manoj das",
+        "administration head",
+        "gymkhana president"
+      ],
+      "answer": "Er. Manoj Kumar Das serves as the Dean of Administration and the President of the Gymkhana at Creative Techno College.",
+      "links": [
+        {
+          "label": "👥 View Administration",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Contacts%20Page/contact.html"
+        }
+      ]
+    },
+    {
+      "question": "What is the contact number for admission?",
+      "keywords": [
+        "admission phone",
+        "admission number",
+        "admission contact",
+        "admissions number",
+        "admission call"
+      ],
+      "answer": "The main college contact number is +91 7894391500. For admissions, you can also use the WhatsApp at this number or contact the admission office at 7894391500.",
+      "links": [
+        {
+          "label": "📞 Call Admissions",
+          "url": "tel:+917894391500"
+        },
+        {
+          "label": "📱 WhatsApp",
+          "url": "https://wa.me/917894391500?text=I%20am%20interested%20in%20admissions%20at%20Creative%20Techno%20College%20"
+        }
+      ]
+    },
+    {
+      "question": "Who is the owner of Creative Techno College?",
+      "keywords": [
+        "owner",
+        "founder",
+        "who owns",
+        "who is owner",
+        "owner of college"
+      ],
+      "answer": "The owner of Creative Techno College, Angul is Er. Gyanendra Sahu.",
+      "links": []
+    },
+    {
+      "question": "Who is Er. Manoj Kumar Das?",
+      "keywords": [
+        "Manoj Kumar Das",
+        "Manoj Das",
+        "Er. Manoj Kumar Das",
+        "Manoj",
+        "who is Manoj Das",
+        "Manoj Kumar Das who",
+        "who is er manoj",
+        "dean manoj",
+        "manoj principal"
+      ],
+      "answer": "Er. Manoj Kumar Das is the Dean of Administration and the President of the Gymkhana at Creative Techno College, Angul.",
+      "links": [
+        {
+          "label": "👥 View Contact Info",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Contacts%20Page/contact.html"
+        }
+      ]
+    },
+    {
+      "question": "Who is Er. Krishnasis Mishra?",
+      "keywords": [
+        "Krishnasis Mishra",
+        "Krishnasis",
+        "Er. Krishnasis Mishra",
+        "Krishnasis principal",
+        "who is Krishnasis"
+      ],
+      "answer": "Er. Krishnasis Mishra serves as the Principal of Creative Techno College, Angul.",
+      "links": [
+        {
+          "label": "👤 Contact Principal",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Contacts%20Page/contact.html"
+        }
+      ]
+    },
+    {
+      "question": "Who is Bhabani Sankar Sahoo?",
+      "keywords": [
+        "Bhabani Sankar Sahoo",
+        "Bhabani Sankar",
+        "Bhabani",
+        "Sahoo",
+        "Bhabani Sahoo",
+        "who is Bhabani Sankar Sahoo"
+      ],
+      "answer": "Mr. Bhabani Sankar Sahoo is the Placement In-Charge of the college.",
+      "links": [
+        {
+          "label": "💼 Placement Cell",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Placements/placement.html"
+        }
+      ]
+    },
+    {
+      "question": "Who is the President of Gymkhana?",
+      "keywords": [
+        "Manoj Kumar Das",
+        "Manoj Das",
+        "Er. Manoj Kumar Das",
+        "Manoj",
+        "who is Manoj Das",
+        "Manoj Kumar Das who",
+        "who is er manoj",
+        "dean manoj",
+        "manoj principal"
+      ],
+      "answer": "Er. Manoj Kumar Das is the President of the Gymkhana at Creative Techno College, Angul.",
+      "links": [
+        {
+          "label": "👥 View Contact Info",
+          "url": "https://creativecollege.in/CTC%20NEW%20WEBSITE/Contacts%20Page/contact.html"
+        }
+      ]
+    }
+  ]
+}

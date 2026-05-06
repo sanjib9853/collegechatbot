@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assignments — Creative Techno College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-body">
+
+    {% include 'navbar.html' %}
+
+    <div class="portal-container">
+
+        <div class="portal-welcome">
+            <h2>📝 My Assignments</h2>
+            <p>{{ current_user.name }} &nbsp;|&nbsp; {{ current_user.course }} &nbsp;|&nbsp; Semester {{
+                current_user.semester }}</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        {% if assignments %}
+
+        <!-- Summary bar -->
+        <div class="assignment-summary">
+            <div class="summary-item">
+                <span class="summary-num">{{ assignments | length }}</span>
+                <span class="summary-label">Total</span>
+            </div>
+            <div class="summary-item active-item">
+                <span class="summary-num">
+                    {{ assignments | selectattr('due_date', 'gt', now) | list | length }}
+                </span>
+                <span class="summary-label">Active</span>
+            </div>
+            <div class="summary-item overdue-item">
+                <span class="summary-num">
+                    {{ assignments | selectattr('due_date', 'le', now) | list | length }}
+                </span>
+                <span class="summary-label">Closed</span>
+            </div>
+        </div>
+
+        <!-- Assignment Cards -->
+        {% for a in assignments %}
+        <div class="assignment-card {% if a.due_date < now %}overdue{% else %}active{% endif %}">
+
+            <div class="asgn-header">
+                <div class="asgn-title-wrap">
+                    <h3 class="asgn-title">{{ a.title }}</h3>
+                    <div class="asgn-badges">
+                        {% if a.subject %}
+                        <span class="badge">{{ a.subject }}</span>
+                        {% endif %}
+                        <span class="badge">{{ a.course }}</span>
+                        <span class="badge">Sem {{ a.semester }}</span>
+                    </div>
+                </div>
+                <div class="asgn-status">
+                    {% if a.due_date < now %} <span class="status-pill overdue-pill">⛔ Closed</span>
+                        {% else %}
+                        <span class="status-pill active-pill">✅ Active</span>
+                        {% endif %}
+                </div>
+            </div>
+
+            <div class="asgn-desc">{{ a.description }}</div>
+
+            <div class="asgn-footer">
+                <div class="asgn-due">
+                    🗓 Due: <strong>{{ a.due_date.strftime('%d %b %Y, %I:%M %p') }}</strong>
+                </div>
+
+                <div class="asgn-actions">
+                    {% if a.has_file %}
+                    <a href="{{ url_for('student.download_assignment', aid=a.id) }}" class="btn-download"
+                        title="Download: {{ a.file_name }}">
+                        📥 Download Assignment
+                    </a>
+                    {% else %}
+                    <span class="no-file-note">📭 No file attached</span>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <div class="portal-card mt">
+            <p class="empty-msg">✅ No assignments posted for your course and semester yet.</p>
+        </div>
+        {% endif %}
+
+        <!-- Chatbot Tip -->
+        <div class="chatbot-tip">
+            <span>💬 Ask our chatbot about your assignments, results or notices anytime!</span>
+            <a href="{{ url_for('chatbot') }}" class="tip-btn">Open Chatbot →</a>
+        </div>
+
+    </div>
+
+    <style>
+        /* ── Summary Bar ──────────────────────────────────────── */
+        .assignment-summary {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            min-width: 90px;
+            border-left: 4px solid var(--border);
+        }
+
+        .summary-item.active-item {
+            border-left-color: var(--success);
+        }
+
+        .summary-item.overdue-item {
+            border-left-color: var(--danger);
+        }
+
+        .summary-num {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .summary-label {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* ── Assignment Card ──────────────────────────────────── */
+        .assignment-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            border-left: 5px solid var(--border);
+            transition: box-shadow 0.2s;
+        }
+
+        .assignment-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .assignment-card.active {
+            border-left-color: var(--primary);
+        }
+
+        .assignment-card.overdue {
+            border-left-color: var(--danger);
+            background: #fff8f8;
+        }
+
+        .asgn-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .asgn-title-wrap {
+            flex: 1;
+        }
+
+        .asgn-title {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .asgn-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* Status Pills */
+        .status-pill {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .active-pill {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .overdue-pill {
+            background: #ffebee;
+            color: var(--danger);
+        }
+
+        .asgn-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 14px;
+            white-space: pre-wrap;
+        }
+
+        .asgn-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .asgn-due {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .asgn-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Download Button */
+        .btn-download {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-download:hover {
+            background: var(--primary-d);
+            color: white;
+            text-decoration: none;
+            transform: scale(1.02);
+        }
+
+        .no-file-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* ── Chatbot Tip ───────────────────────────────────────── */
+        .chatbot-tip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #667eea22, #764ba222);
+            border: 1px solid #667eea44;
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .tip-btn {
+            display: inline-block;
+            padding: 7px 18px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .tip-btn:hover {
+            background: #5566cc;
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .asgn-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-download {
+                width: 100%;
+                text-align: center;
+            }
+
+            .chatbot-tip {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tip-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+</body>
+
+</html>
